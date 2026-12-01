@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscribe | Capitalist Buddha</title>
+    <meta name="description" content="Research and content on the intersection of consciousness expansion and entrepreneurship.">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=20261117">
+    <style>
+        .st { max-width: 520px; margin: 0 auto; padding: 10vh 20px 40px; text-align: center; position: relative; z-index: 1; }
+        .logos { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 18px; margin: 0 0 22px; }
+        .logos img.cb { height: 150px; width: auto; flex: 0 0 auto; }
+        .logos img.prof { width: 230px; max-width: 58vw; height: auto; flex: 0 1 auto; }
+        @media (min-width: 768px) { .logos { gap: 40px; } .logos img.cb { height: 240px; } .logos img.prof { width: 400px; max-width: none; } }
+        .st h1 { font-family: 'Playfair Display', Georgia, serif; color: #3d696a; font-size: 34px; margin: 0 0 10px; }
+        .st p { font-size: 19px; line-height: 1.5; margin: 0 0 26px; }
+        .st a.b { display: block; margin: 0 0 14px; padding: 15px 20px; border-radius: 999px; font-size: 20px; font-weight: 600; text-decoration: none; }
+        .st a.gold { background: #c9a46a; color: #2f2a2c; }
+        .st a.line { border: 2px solid #967ca0; color: #967ca0; background: rgba(255,255,255,.6); }
+        .st .st-social { margin: 22px auto 0; }
+        .st form { margin: 0; text-align: left; }
+        .st input[type=email] { width: 100%; box-sizing: border-box; padding: 15px 20px; border: 2px solid #967ca0; border-radius: 999px; font: inherit; font-size: 19px; background: #fff; color: #2f2a2c; margin: 0 0 14px !important; display: block; }
+        .st form { background: none !important; box-shadow: none !important; padding: 0 !important; border: 0 !important; max-width: none !important; }
+        .st button.b { display: block; width: 100%; border: 0; cursor: pointer; padding: 15px 20px; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 600; background: #c9a46a; color: #2f2a2c; }
+        .st .hp { position: absolute; left: -9999px; }
+        .st .msg { text-align: center; font-size: 18px; margin: 16px 0 0; min-height: 1em; }
+        .st .msg.ok { color: #3d696a; } .st .msg.err { color: #6d5a6a; }
+        .st small { display: block; text-align: center; font-size: 15px; color: #6d5a6a; margin-top: 14px; }
+    </style>
+    <link rel="canonical" href="https://capitalistbuddha.ca/subscribe">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://capitalistbuddha.ca/subscribe">
+    <meta property="og:title" content="Subscribe | Capitalist Buddha">
+    <meta property="og:description" content="Research and content on the intersection of consciousness expansion and entrepreneurship.">
+    <meta property="og:image" content="https://capitalistbuddha.ca/images/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://capitalistbuddha.ca/#jeffrey-overall", "name": "Dr. Jeffrey Overall", "honorificPrefix": "Dr.", "url": "https://drjeffreyoverall.com", "sameAs": ["https://drjeffreyoverall.substack.com", "https://www.tiktok.com/@dr.jeffreyoverall", "https://www.instagram.com/dr.jeffreyoverall", "https://www.linkedin.com/in/dr-jeffrey-overall-47a99b124/", "https://scholar.google.com/citations?user=VmGJH40AAAAJ&hl=en", "https://www.youtube.com/@capitalistbuddha", "https://open.spotify.com/show/2vLyAzP0kpVv4VwPnJTHsS", "https://podcasts.apple.com/us/podcast/the-capitalist-buddha-podcast/id6839265073"], "description": "Researcher and former tenured professor at Ontario Tech University who studies spiritual awakening, consciousness, entrepreneurship and the global psychedelic industry."}, {"@type": "Organization", "@id": "https://capitalistbuddha.ca/#org", "name": "The Professor Inc.", "url": "https://capitalistbuddha.ca/", "logo": "https://capitalistbuddha.ca/images/favicon.png", "founder": {"@id": "https://capitalistbuddha.ca/#jeffrey-overall"}}]}</script>
+</head>
+<body>
+    <div class="cb-bg" aria-hidden="true">
+        <img src="images/prayer-flags.png" alt="" class="cb-bg-flags">
+        <img src="images/botanical-left.png" alt="" class="cb-bg-leaf cb-bg-leaf-l">
+        <img src="images/botanical-right-2.png" alt="" class="cb-bg-leaf cb-bg-leaf-r">
+    </div>
+    <main class="st">
+        <div class="logos"><img class="cb" src="images/start/cb-emblem-pink.png" alt="Capitalist Buddha"><img class="prof" src="images/start/professor-wordmark.png" alt="The Professor, Dr. Jeffrey Overall"></div>
+        <p>Subscribe to our mailing list.</p>
+        <form id="sub" novalidate>
+            <input type="email" name="email" placeholder="Your email address" autocomplete="email" required aria-label="Email address">
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="b" type="submit">Subscribe</button>
+            <p class="msg" id="msg" role="status"></p>
+        </form>
+        <div class="cb-social cb-social-light st-social">
+            <a href="https://www.tiktok.com/@dr.jeffreyoverall" target="_blank" rel="noopener" aria-label="TikTok"><img src="images/social/tiktok-plum.webp" alt="TikTok" width="36" height="36"></a>
+            <a href="https://drjeffreyoverall.substack.com" target="_blank" rel="noopener" aria-label="Substack"><img src="images/social/substack-plum.webp" alt="Substack" width="36" height="36"></a>
+            <a href="https://www.instagram.com/dr.jeffreyoverall" target="_blank" rel="noopener" aria-label="Instagram"><img src="images/social/instagram-plum.webp" alt="Instagram" width="36" height="36"></a>
+            <a href="https://www.linkedin.com/in/dr-jeffrey-overall-47a99b124/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="images/social/linkedin-plum.webp" alt="LinkedIn" width="36" height="36"></a>
+            <a href="https://scholar.google.com/citations?user=VmGJH40AAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><img src="images/social/scholar-plum.webp" alt="Google Scholar" width="36" height="36"></a>
+            <a href="https://www.youtube.com/@capitalistbuddha" target="_blank" rel="noopener" aria-label="YouTube"><img src="images/social/youtube-plum.webp" alt="YouTube" width="36" height="36"></a>
+            <a href="https://open.spotify.com/show/2vLyAzP0kpVv4VwPnJTHsS" target="_blank" rel="noopener" aria-label="Spotify"><img src="images/social/spotify-plum.webp" alt="Spotify" width="36" height="36"></a>
+            <a href="https://podcasts.apple.com/us/podcast/the-capitalist-buddha-podcast/id6839265073" target="_blank" rel="noopener" aria-label="Apple Podcasts"><img src="images/social/applepodcasts-plum.webp" alt="Apple Podcasts" width="36" height="36"></a>
+        </div>
+    </main>
+    <footer>
+        <img src="images/prayer-flags.png" alt="Prayer Flags" class="footer-prayer-flags">
+        <img src="images/botanical-footer-left.png" alt="Botanical" class="footer-botanical-left">
+        <img src="images/botanical-footer-right.png" alt="Botanical" class="footer-botanical-right">
+        <img src="images/emblem.png" alt="Capitalist Buddha" class="footer-emblem">
+        <p class="cb-foot-links"><a href="research.html">Research</a> &middot; <a href="terms.html">Terms &amp; refund policy</a> &middot; <a href="privacy.html">Privacy policy</a> &middot; <a href="/#contact">Contact</a></p>
+        <p>&copy; 2026 The Professor Inc. All rights reserved.</p>
+    </footer>
+    <script>
+    document.getElementById('sub').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var f = e.target, m = document.getElementById('msg'), b = f.querySelector('button');
+        var email = f.email.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { m.className = 'msg err'; m.textContent = 'Please enter a valid email address.'; return; }
+                b.disabled = true; m.className = 'msg'; m.textContent = 'Subscribing...';
+        var src = new URLSearchParams(location.search).get('src') || 'subscribe';
+        try {
+            var r = await fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email, consent: true, website: f.website.value, source: src }) });
+            if (!r.ok) throw 0;
+            f.reset(); m.className = 'msg ok'; m.textContent = 'Thank you. You are subscribed.';
+        } catch (x) { m.className = 'msg err'; m.textContent = 'Something went wrong. Please try again.'; }
+        b.disabled = false;
+    });
+    </script>
+</body>
+</html>
