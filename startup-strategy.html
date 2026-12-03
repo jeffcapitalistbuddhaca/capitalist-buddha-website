@@ -159,7 +159,7 @@ details.cb-faq{border-bottom:1px solid #e4dbe6;padding:10px 0}details.cb-faq sum
                 <h3>$199 USD</h3>
                 <p>Enrol any time and start today</p>
                 <p>Live sessions run every two weeks. The schedule is emailed to enrolled students.</p>
-                <button class="pay-btn">Enrol in the full course</button>
+                <button class="pay-btn" id="cbss-pay">Enrol in the full course</button>
             </div>
         </section>
     </main>
@@ -182,5 +182,9 @@ details.cb-faq{border-bottom:1px solid #e4dbe6;padding:10px 0}details.cb-faq sum
         <p>&copy; 2026 The Professor Inc. All rights reserved.</p>
     </footer>
 <script>(function(){var n=document.querySelector('nav.tabs'),b=document.querySelector('.cb-menu-toggle');if(!n||!b)return;b.addEventListener('click',function(){var o=n.classList.toggle('cb-open');b.setAttribute('aria-expanded',o?'true':'false');});})();</script>
+<script>
+// Enrol: Stripe Payment Link for Conscious Business: Startup Strategy (live link on capitalistbuddha.ca, test link on preview hosts).
+(function(){var b=document.getElementById("cbss-pay");if(!b)return;var h=location.hostname;var live=(h==="capitalistbuddha.ca"||h==="www.capitalistbuddha.ca");b.addEventListener("click",function(){location.href=live?"https://buy.stripe.com/5kQ4gA1wG9xLdFZarh9Zm03":"https://buy.stripe.com/test_dRm28s1wGcJX9pJ8j99Zm01";});})();
+</script>
 </body>
 </html>
