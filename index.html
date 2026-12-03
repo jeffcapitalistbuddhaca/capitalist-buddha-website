@@ -63,7 +63,14 @@ nav.tabs a.tab-btn{text-decoration:none}
 .v3-car .track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
 .v3-car .dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}
 .v3-car .dots span{width:9px;height:9px;border-radius:50%;background:#fff;opacity:.6}.v3-car .dots span:first-child{opacity:1}
-.cb-free-course{font-family:'Playfair Display',Georgia,serif;color:#3d696a;font-size:26px;text-align:center;margin:34px 0 14px}
+.cb-free-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1040px;margin:10px auto 0;align-items:stretch}
+@media(max-width:860px){.cb-free-grid{grid-template-columns:1fr;max-width:560px}}
+.cb-free-col{display:flex;flex-direction:column}
+.cb-free-col .cb-free-box{flex:1;max-width:none!important;margin:0!important}
+.cb-try-free{text-align:center;font-size:18px;margin:30px 0 -10px}.cb-try-free a{color:#3d696a;font-weight:600}
+.cb-free-more{text-align:center;font-size:16px;color:#6d5a6a;margin:14px 0 0}
+.cb-free-more a{color:#3d696a}
+.cb-free-course{font-family:'Playfair Display',Georgia,serif;color:#3d696a;font-size:24px;text-align:center;margin:20px 0 14px;min-height:2.6em;display:flex;align-items:flex-end;justify-content:center}
 .cbss-free-form input[type=email] {
     width: 100%;
     box-sizing: border-box;
@@ -151,7 +158,6 @@ nav.tabs a.tab-btn{text-decoration:none}
 
         <section id="free" class="tab-content free-section">
             <h2>Try a module for free</h2>
-            <h3 class="cb-free-course">Conscious Business</h3>
             <div id="cb-free-confirm" class="cb-free-box" style="display:none;">
                 <p>Please confirm your email address to open your free module on this device.</p>
                 <form>
@@ -160,7 +166,10 @@ nav.tabs a.tab-btn{text-decoration:none}
                     <p class="cb-free-msg" aria-live="polite"></p>
                 </form>
             </div>
-            <div id="cb-free-signup" class="cb-free-box">
+            <div class="cb-free-grid">
+                <div class="cb-free-col">
+                    <h3 class="cb-free-course">Conscious Business</h3>
+                    <div id="cb-free-signup" class="cb-free-box">
                 <p><strong>Module 7: Finding your passion</strong> &middot; 30 days&rsquo; access</p>
                 <p class="cb-free-lead">A 25-minute module with:</p>
                 <ul class="cb-free-list">
@@ -179,15 +188,11 @@ nav.tabs a.tab-btn{text-decoration:none}
                     <p class="cb-free-msg" aria-live="polite"></p>
                 </form>
             </div>
-            <div id="cb-free-content"></div>
-            <div class="course-purchase cb-free-price">
-                <h3>$199 USD</h3>
-                <p>Enrol any time and start today</p>
-                <p>Get all 16 modules, live sessions every two weeks and 6 months' access.</p>
-                <button type="button" class="tab-btn cb-free-enrol" data-tab="courses">Enrol in the full course</button>
-            </div>
-            <h3 class="cb-free-course">Conscious Business: Startup Strategy</h3>
-            <div id="cbss-free-signup" class="cb-free-box">
+                    <p class="cb-free-more">Want the full course? <a href="#courses">See the course</a></p>
+                </div>
+                <div class="cb-free-col">
+                    <h3 class="cb-free-course">Conscious Business: Startup Strategy</h3>
+                    <div id="cbss-free-signup" class="cb-free-box">
                 <p><strong>Module 15: Business problem</strong> &middot; 30 days&rsquo; access</p>
                 <p class="cb-free-lead">A 25-minute module with:</p>
                 <ul class="cb-free-list">
@@ -206,12 +211,10 @@ nav.tabs a.tab-btn{text-decoration:none}
                     <p class="cb-free-msg" aria-live="polite"></p>
                 </form>
             </div>
-            <div class="course-purchase cb-free-price">
-                <h3>$199 USD</h3>
-                <p>Enrol any time and start today</p>
-                <p>Get all 15 modules and live sessions every two weeks.</p>
-                <a class="cb-free-enrol" href="startup-strategy.html" style="display:inline-block;text-decoration:none">Enrol in the full course</a>
+                    <p class="cb-free-more">Want the full course? <a href="startup-strategy.html">See the course</a></p>
+                </div>
             </div>
+            <div id="cb-free-content"></div>
         </section>
 
         <!-- COURSES TAB -->
@@ -359,6 +362,7 @@ nav.tabs a.tab-btn{text-decoration:none}
                 </details>
             </div>
 
+            <p class="cb-try-free">Not sure yet? <a href="#free">Try Module 7 for free</a></p>
             <div class="course-purchase">
                 <h3>$199 USD</h3>
                 <p>Enrol any time and start today</p>
