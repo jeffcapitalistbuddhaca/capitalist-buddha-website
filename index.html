@@ -34,10 +34,16 @@
 .v3-stat p{margin:10px 0 6px;font-size:19px}.v3-stat a{font-size:15px;color:#6d5a6a;font-style:italic}
 .v3 h2{color:#967ca0;font-size:34px;margin:56px 0 8px}
 .v3 .lead{font-size:19px;color:#4a4246;max-width:620px;margin:0 auto 26px}
-.v3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,360px));justify-content:center;gap:28px}
+.v3-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1000px;margin:0 auto;align-items:stretch}
+@media(max-width:860px){.v3-grid{grid-template-columns:1fr;max-width:520px}}
 .v3-grid.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1060px;margin:0 auto}
 @media(max-width:900px){.v3-grid.three{grid-template-columns:1fr;max-width:420px}}
 nav.tabs a.tab-btn{text-decoration:none}
+.as-top{background:#3d696a;padding:22px 24px;display:flex;align-items:center;justify-content:center;min-height:104px;box-sizing:border-box}
+.as-top h2{color:#fff!important;font-size:25px!important;line-height:1.25;margin:0!important;text-align:center}
+.as-card{background:#ecd4dd;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-align:center}
+.cb-free-card{flex:1}
+.cb-free-card .cb-free-box{border-radius:0!important;box-shadow:none!important;background:transparent!important;flex:1}
 .v3-card{background:#ecd4dd;border-radius:18px;overflow:hidden;text-align:center;display:flex;flex-direction:column}
 .v3-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .v3-card .in{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
@@ -63,7 +69,7 @@ nav.tabs a.tab-btn{text-decoration:none}
 .v3-car .track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
 .v3-car .dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}
 .v3-car .dots span{width:9px;height:9px;border-radius:50%;background:#fff;opacity:.6}.v3-car .dots span:first-child{opacity:1}
-.cb-free-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1040px;margin:10px auto 0;align-items:stretch}
+.cb-free-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1000px;margin:10px auto 0;align-items:stretch}
 @media(max-width:860px){.cb-free-grid{grid-template-columns:1fr;max-width:560px}}
 .cb-free-col{display:flex;flex-direction:column}
 .cb-free-col .cb-free-box{flex:1;max-width:none!important;margin:0!important}
@@ -135,13 +141,13 @@ nav.tabs a.tab-btn{text-decoration:none}
 <div class="v3">
 <h2>Courses</h2>
 <div class="v3-grid">
- <div class="v3-card"><div class="v3-car"><div class="track"><img src="images/cb1-still-m1.jpg" alt="Dr. Jeffrey Overall, Conscious Business, Module 1"><img src="images/panels/module1-panel-1.webp" alt="Conscious Business, Module 1"></div><div class="dots"><span></span><span></span></div></div><div class="in"><h3>Conscious Business</h3><p>This course is designed to help people extract their passion, cultivate a life around it, and start a business where work, life, and sustainable income intersect into a profound feeling of peace.</p><div class="meta">16 modules. Live sessions every two weeks.</div><a class="v3-btn" href="#courses">See this course</a></div></div>
- <div class="v3-card"><div class="v3-car"><div class="track"><img src="images/cbss-still-m1.jpg" alt="Dr. Jeffrey Overall, Conscious Business: Startup Strategy, Module 1"><img src="images/panels-cbss/module1-panel-1.webp" alt="Conscious Business: Startup Strategy, Module 1"></div><div class="dots"><span></span><span></span></div></div><div class="in"><h3>Conscious Business: Startup Strategy</h3><p>This course is designed to help conscious entrepreneurs develop their businesses further through the integration of consciousness practices and entrepreneurship tools.</p><div class="meta">15 modules. Live sessions every two weeks.</div><a class="v3-btn" href="startup-strategy.html">See this course</a></div></div>
+ <div class="v3-card"><div class="as-top"><h2>Conscious Business</h2></div><div class="v3-car"><div class="track"><img src="images/cb1-still-m1.jpg" alt="Dr. Jeffrey Overall, Conscious Business, Module 1"><img src="images/panels/module1-panel-1.webp" alt="Conscious Business, Module 1"></div><div class="dots"><span></span><span></span></div></div><div class="in"><p>This course is designed to help people extract their passion, cultivate a life around it, and start a business where work, life, and sustainable income intersect into a profound feeling of peace.</p><div class="meta">16 modules. Live sessions every two weeks.</div><a class="v3-btn" href="#courses">See this course</a></div></div>
+ <div class="v3-card"><div class="as-top"><h2>Conscious Business: Startup Strategy</h2></div><div class="v3-car"><div class="track"><img src="images/cbss-still-m1.jpg" alt="Dr. Jeffrey Overall, Conscious Business: Startup Strategy, Module 1"><img src="images/panels-cbss/module1-panel-1.webp" alt="Conscious Business: Startup Strategy, Module 1"></div><div class="dots"><span></span><span></span></div></div><div class="in"><p>This course is designed to help conscious entrepreneurs develop their businesses further through the integration of consciousness practices and entrepreneurship tools.</p><div class="meta">15 modules. Live sessions every two weeks.</div><a class="v3-btn" href="startup-strategy.html">See this course</a></div></div>
 </div>
 <h2>Assessments</h2>
 <div class="v3-grid">
- <div class="v3-card plain"><div class="in"><h3>Consciousness Destabilization Risk Assessment</h3><p>The free assessment gives you a snapshot. The full assessment looks at thirteen areas of your life in depth, using the scale Dr. Overall developed from his research.</p><a class="v3-btn" href="assessments.html">See the assessment</a></div></div>
- <div class="v3-card plain"><div class="in"><h3>Entrepreneurial Failure Risk Assessment</h3><p>The free assessment gives you a snapshot. The full assessment looks in depth at twelve areas of the psychological, emotional, relational, cognitive, and strategic factors that may influence founders and new ventures. It uses the scale Dr. Overall developed from his research on entrepreneurial failure.</p><a class="v3-btn" href="assessments.html">See the assessment</a></div></div>
+ <div class="v3-card plain"><div class="as-top"><h2>Consciousness Destabilization Risk Assessment</h2></div><div class="in"><p>The free assessment gives you a snapshot. The full assessment looks at thirteen areas of your life in depth, using the scale Dr. Overall developed from his research.</p><a class="v3-btn" href="assessments.html">See the assessment</a></div></div>
+ <div class="v3-card plain"><div class="as-top"><h2>Entrepreneurial Failure Risk Assessment</h2></div><div class="in"><p>The free assessment gives you a snapshot. The full assessment looks in depth at twelve areas of the psychological, emotional, relational, cognitive, and strategic factors that may influence founders and new ventures. It uses the scale Dr. Overall developed from his research on entrepreneurial failure.</p><a class="v3-btn" href="assessments.html">See the assessment</a></div></div>
 </div>
 <form class="v3-sub" id="home-sub" novalidate><input type="email" name="email" placeholder="Your email address" autocomplete="email" required aria-label="Email address"><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button type="submit">Subscribe</button></form><p id="home-sub-msg" class="v3-sub-msg" role="status"></p>
 </div>
@@ -151,8 +157,8 @@ nav.tabs a.tab-btn{text-decoration:none}
         <section id="courses-all" class="tab-content"><div class="v3"><h1 class="v3-h1">Courses</h1>
 
 <div class="v3-grid">
- <div class="v3-card"><div class="v3-car"><div class="track"><img src="images/cb1-still-m1.jpg" alt="Dr. Jeffrey Overall, Conscious Business, Module 1"><img src="images/panels/module1-panel-1.webp" alt="Conscious Business, Module 1"></div><div class="dots"><span></span><span></span></div></div><div class="in"><h3>Conscious Business</h3><p>This course is designed to help people extract their passion, cultivate a life around it, and start a business where work, life, and sustainable income intersect into a profound feeling of peace.</p><div class="meta">16 modules. Live sessions every two weeks.</div><a class="v3-btn" href="#courses">See this course</a></div></div>
- <div class="v3-card"><div class="v3-car"><div class="track"><img src="images/cbss-still-m1.jpg" alt="Dr. Jeffrey Overall, Conscious Business: Startup Strategy, Module 1"><img src="images/panels-cbss/module1-panel-1.webp" alt="Conscious Business: Startup Strategy, Module 1"></div><div class="dots"><span></span><span></span></div></div><div class="in"><h3>Conscious Business: Startup Strategy</h3><p>This course is designed to help conscious entrepreneurs develop their businesses further through the integration of consciousness practices and entrepreneurship tools.</p><div class="meta">15 modules. Live sessions every two weeks.</div><a class="v3-btn" href="startup-strategy.html">See this course</a></div></div>
+ <div class="v3-card"><div class="as-top"><h2>Conscious Business</h2></div><div class="v3-car"><div class="track"><img src="images/cb1-still-m1.jpg" alt="Dr. Jeffrey Overall, Conscious Business, Module 1"><img src="images/panels/module1-panel-1.webp" alt="Conscious Business, Module 1"></div><div class="dots"><span></span><span></span></div></div><div class="in"><p>This course is designed to help people extract their passion, cultivate a life around it, and start a business where work, life, and sustainable income intersect into a profound feeling of peace.</p><div class="meta">16 modules. Live sessions every two weeks.</div><a class="v3-btn" href="#courses">See this course</a></div></div>
+ <div class="v3-card"><div class="as-top"><h2>Conscious Business: Startup Strategy</h2></div><div class="v3-car"><div class="track"><img src="images/cbss-still-m1.jpg" alt="Dr. Jeffrey Overall, Conscious Business: Startup Strategy, Module 1"><img src="images/panels-cbss/module1-panel-1.webp" alt="Conscious Business: Startup Strategy, Module 1"></div><div class="dots"><span></span><span></span></div></div><div class="in"><p>This course is designed to help conscious entrepreneurs develop their businesses further through the integration of consciousness practices and entrepreneurship tools.</p><div class="meta">15 modules. Live sessions every two weeks.</div><a class="v3-btn" href="startup-strategy.html">See this course</a></div></div>
 </div>
 <div style="height:60px"></div></div></section>
 
@@ -168,7 +174,7 @@ nav.tabs a.tab-btn{text-decoration:none}
             </div>
             <div class="cb-free-grid">
                 <div class="cb-free-col">
-                    <h3 class="cb-free-course">Conscious Business</h3>
+                    <div class="as-card cb-free-card"><div class="as-top"><h2>Conscious Business</h2></div>
                     <div id="cb-free-signup" class="cb-free-box">
                 <p><strong>Module 7: Finding your passion</strong> &middot; 30 days&rsquo; access</p>
                 <p class="cb-free-lead">A 25-minute module with:</p>
@@ -188,10 +194,11 @@ nav.tabs a.tab-btn{text-decoration:none}
                     <p class="cb-free-msg" aria-live="polite"></p>
                 </form>
             </div>
+                    </div>
                     <p class="cb-free-more">Want the full course? <a href="#courses">See the course</a></p>
                 </div>
                 <div class="cb-free-col">
-                    <h3 class="cb-free-course">Conscious Business: Startup Strategy</h3>
+                    <div class="as-card cb-free-card"><div class="as-top"><h2>Conscious Business: Startup Strategy</h2></div>
                     <div id="cbss-free-signup" class="cb-free-box">
                 <p><strong>Module 15: Business problem</strong> &middot; 30 days&rsquo; access</p>
                 <p class="cb-free-lead">A 25-minute module with:</p>
@@ -211,6 +218,7 @@ nav.tabs a.tab-btn{text-decoration:none}
                     <p class="cb-free-msg" aria-live="polite"></p>
                 </form>
             </div>
+                    </div>
                     <p class="cb-free-more">Want the full course? <a href="startup-strategy.html">See the course</a></p>
                 </div>
             </div>
