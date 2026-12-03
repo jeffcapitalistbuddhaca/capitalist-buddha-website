@@ -84,8 +84,8 @@ nav.tabs a.tab-btn{text-decoration:none}
         <button class="cb-menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
         <button class="tab-btn active" data-tab="home">Home</button>
         <button class="tab-btn" data-tab="courses-all">Courses</button>
+        <button class="tab-btn" data-tab="free">Free modules</button>
         <a class="tab-btn" href="assessments.html">Assessments</a>
-        <button class="tab-btn" data-tab="work">Work with me</button>
         <a class="tab-btn cb-nav-research" href="research.html">Research</a>
         <button class="tab-btn" data-tab="professor">About</button>
         <button class="tab-btn" data-tab="login">Log in</button>
@@ -98,7 +98,7 @@ nav.tabs a.tab-btn{text-decoration:none}
   <div class="cb-home-text">
    <h1 class="cb-hero-title">Research and content at the intersection of consciousness expansion and entrepreneurship</h1>
    <p class="cb-hero-sub">Dr. Jeffrey Overall is a professor of conscious economics, entrepreneur, and author whose work explores the relationship between consciousness expansion, mental health, spiritual awakening, and human behaviour.</p>
-   <div class="hero-btns"><button class="tab-btn cb-hero-btn" data-tab="courses-all">Explore the courses</button><a class="cb-hero-btn ghost" style="background:transparent!important;border:2px solid #967ca0!important;color:#967ca0!important" href="assessments.html">Assessments</a><button class="tab-btn cb-hero-btn ghost" style="background:transparent!important;border:2px solid #967ca0!important;color:#967ca0!important" data-tab="work">Work with me one-on-one</button></div>
+   <div class="hero-btns"><button class="tab-btn cb-hero-btn" data-tab="courses-all">Explore the courses</button><a class="cb-hero-btn ghost" style="background:transparent!important;border:2px solid #967ca0!important;color:#967ca0!important" href="assessments.html">Assessments</a><button class="tab-btn cb-hero-btn ghost" style="background:transparent!important;border:2px solid #967ca0!important;color:#967ca0!important" data-tab="professor" data-scroll="cb-work">Work with me one-on-one</button></div>
   </div>
   <img src="images/start/cb-emblem-pink.png" alt="Capitalist Buddha emblem" class="cb-home-cover" style="box-shadow:none;transform:none;background:none">
  </div>
@@ -125,11 +125,6 @@ nav.tabs a.tab-btn{text-decoration:none}
  <div class="v3-card"><div class="v3-car"><div class="track"><img src="images/cbss-still-m1.jpg" alt="Dr. Jeffrey Overall, Conscious Business: Startup Strategy, Module 1"><img src="images/panels-cbss/module1-panel-1.webp" alt="Conscious Business: Startup Strategy, Module 1"></div><div class="dots"><span></span><span></span></div></div><div class="in"><h3>Conscious Business: Startup Strategy</h3><p>This course is designed to help conscious entrepreneurs develop their businesses further through the integration of consciousness practices and entrepreneurship tools.</p><div class="meta">15 modules. Live sessions every two weeks.</div><a class="v3-btn" href="startup-strategy.html">See this course</a></div></div>
 </div>
 <div style="height:60px"></div></div></section>
-
-        <section id="work" class="tab-content"><div class="v3">
-            <h1 class="v3-h1">Work with me</h1>
-            <p class="cb-work-with-me">For one-on-one sessions, <a href="https://buy.stripe.com/dRm28s1wGcJX9pJ8j99Zm01">book a session here</a>. For organizational consulting, write to <a href="mailto:jeff@capitalistbuddha.ca">jeff@capitalistbuddha.ca</a>.</p>
-        </div></section>
 
         <section id="free" class="tab-content free-section">
             <h2>Try a module for free</h2>
@@ -348,7 +343,7 @@ nav.tabs a.tab-btn{text-decoration:none}
             <p>Dr. Overall has studied spiritual frameworks for over 15 years, beginning with his doctoral studies. His research has resulted in over 60 publications, including approximately 40 peer-reviewed journal articles and five papers examining kensho awakenings. He is also the co-author of <em>Capitalist Buddha: Waking Up to Conscious Economics</em>.</p>
 
             <p>Outside of academia, he has over 25 years of experience working directly with entrepreneurs within start-ups, incubators, and SMEs across various sectors. He has taught, mentored, and advised countless entrepreneurs at different stages of building their businesses. This included time within two of Canada's leading university entrepreneurship ecosystems: Toronto Metropolitan University's DMZ and Ontario Tech University's Brilliant Catalyst. Part of his research has examined why entrepreneurial organizations fail and the strategic and organizational conditions that contribute to their success. He founded The Professor Inc., a research and consulting institute that allows Dr. Overall to teach, conduct research, and provide services to the community.</p>
-            <p class="cb-work-with-me">For one-on-one sessions, <a href="https://buy.stripe.com/dRm28s1wGcJX9pJ8j99Zm01">book a session here</a>. For organizational consulting, write to <a href="mailto:jeff@capitalistbuddha.ca">jeff@capitalistbuddha.ca</a>.<br>
+            <p class="cb-work-with-me" id="cb-work">For one-on-one sessions, <a href="https://buy.stripe.com/dRm28s1wGcJX9pJ8j99Zm01">book a session here</a>. For organizational consulting, write to <a href="mailto:jeff@capitalistbuddha.ca">jeff@capitalistbuddha.ca</a>.<br>
                 <span class="cb-social cb-social-light cb-social-inline">
                 <a href="https://www.tiktok.com/@dr.jeffreyoverall" target="_blank" rel="noopener" aria-label="TikTok"><img src="images/social/tiktok-plum.webp" alt="TikTok" width="36" height="36"></a>
                 <a href="https://drjeffreyoverall.substack.com" target="_blank" rel="noopener" aria-label="Substack"><img src="images/social/substack-plum.webp" alt="Substack" width="36" height="36"></a>
@@ -709,6 +704,9 @@ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.textContent='Please enter a vali
 b.disabled=true;m.textContent='Subscribing...';
 try{var r=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,consent:true,website:f.website.value,source:'home'})});if(!r.ok)throw 0;f.reset();m.textContent='Thank you. You are subscribed.';}catch(x){m.textContent='Something went wrong. Please try again.';}
 b.disabled=false;});})();
+</script>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('[data-scroll]');if(!b)return;setTimeout(function(){var t=document.getElementById(b.getAttribute('data-scroll'));if(t)t.scrollIntoView({behavior:'smooth',block:'center'});},120);});
 </script>
 </body>
 </html>
