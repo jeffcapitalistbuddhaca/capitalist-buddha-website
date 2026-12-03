@@ -63,6 +63,29 @@ nav.tabs a.tab-btn{text-decoration:none}
 .v3-car .track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
 .v3-car .dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}
 .v3-car .dots span{width:9px;height:9px;border-radius:50%;background:#fff;opacity:.6}.v3-car .dots span:first-child{opacity:1}
+.cb-free-course{font-family:'Playfair Display',Georgia,serif;color:#3d696a;font-size:26px;text-align:center;margin:34px 0 14px}
+.cbss-free-form input[type=email] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #c9b2bc;
+    border-radius: 10px;
+    background: #ffffff;
+    font: inherit;
+    margin: 8px 0 12px 0;
+}
+.cbss-free-form button[type=submit],
+.cb-free-enrol {
+    background: #c9a46a !important;
+    color: #2f2a2c !important;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 12px 28px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    flex: none !important;
+    max-width: none !important;
+}
 .v3-h1{font-family:'Playfair Display',Georgia,serif;color:#967ca0;font-size:40px;text-align:center;margin:40px 0 26px}
 .v3-sub-msg{text-align:center;margin:-40px 0 50px;min-height:1em}
 .v3-sub{margin:50px auto 60px;display:flex;gap:10px;max-width:560px;justify-content:center;align-items:center;background:none!important;box-shadow:none!important;padding:0!important}.v3-sub input,.v3-sub button{margin:0!important;height:54px;box-sizing:border-box}
@@ -128,6 +151,7 @@ nav.tabs a.tab-btn{text-decoration:none}
 
         <section id="free" class="tab-content free-section">
             <h2>Try a module for free</h2>
+            <h3 class="cb-free-course">Conscious Business</h3>
             <div id="cb-free-confirm" class="cb-free-box" style="display:none;">
                 <p>Please confirm your email address to open your free module on this device.</p>
                 <form>
@@ -161,6 +185,29 @@ nav.tabs a.tab-btn{text-decoration:none}
                 <p>Enrol any time and start today</p>
                 <p>Get all 16 modules, live sessions every two weeks and 6 months' access.</p>
                 <button type="button" class="tab-btn cb-free-enrol" data-tab="courses">Enrol in the full course</button>
+            </div>
+            <h3 class="cb-free-course">Conscious Business: Startup Strategy</h3>
+            <div id="cbss-free-signup" class="cb-free-box">
+                <p><strong>Module 15: Business problem</strong></p>
+                <p class="cb-free-lead">A module with:</p>
+                <ul class="cb-free-list">
+                    <li>a video lesson</li>
+                    <li>a guided meditation</li>
+                    <li>a graphic novel</li>
+                </ul>
+                <form class="cbss-free-form">
+                    <input type="email" required placeholder="Your email" autocomplete="email" aria-label="Email">
+                    <input type="text" class="cb-free-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <label class="cb-free-consent"><input type="checkbox" required> Yes, send me the free module and emails about the course. I can unsubscribe at any time.</label>
+                    <button type="submit">Send me the free module</button>
+                    <p class="cb-free-msg" aria-live="polite"></p>
+                </form>
+            </div>
+            <div class="course-purchase cb-free-price">
+                <h3>$199 USD</h3>
+                <p>Enrol any time and start today</p>
+                <p>Get all 15 modules and live sessions every two weeks.</p>
+                <a class="cb-free-enrol" href="startup-strategy.html" style="display:inline-block;text-decoration:none">Enrol in the full course</a>
             </div>
         </section>
 
@@ -708,5 +755,6 @@ b.disabled=false;});})();
 <script>
 document.addEventListener('click',function(e){var b=e.target.closest('[data-scroll]');if(!b)return;setTimeout(function(){var t=document.getElementById(b.getAttribute('data-scroll'));if(t)t.scrollIntoView({behavior:'smooth',block:'center'});},120);});
 </script>
+<script>document.addEventListener("submit",function(e){if(e.target.classList&&e.target.classList.contains("cbss-free-form")){e.preventDefault();var m=e.target.querySelector(".cb-free-msg");if(m)m.textContent="The Startup Strategy free module opens soon.";}});</script>
 </body>
 </html>
