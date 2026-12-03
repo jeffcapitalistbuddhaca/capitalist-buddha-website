@@ -71,7 +71,7 @@ onAuthStateChanged(auth, async (user) => {
     if (!paid) {
       courseOverview.style.display = "none";
       loginContainer.style.display = "block";
-      if (loginMessage) loginMessage.textContent = "You're signed in with free access. Open the Free module tab, or enrol to unlock the full course.";
+      if (loginMessage) loginMessage.textContent = window.cbCbssEnrolled ? "" : "You're signed in with free access. Open the Free module tab, or enrol to unlock the full course.";
       return;
     }
     loginContainer.style.display = "none";

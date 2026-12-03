@@ -443,6 +443,7 @@ nav.tabs a.tab-btn{text-decoration:none}
 
         <!-- LOGIN TAB -->
         <section id="login" class="tab-content login-section">
+            <p id="cbss-owned" hidden style="text-align:center"><a class="v3-btn" href="startup-strategy-course.html">Conscious Business: Startup Strategy &rarr;</a></p>
             <div id="login-form-container" class="login-form-wrapper">
                 <img src="images/chakras.png" alt="Chakras" class="login-form-chakras">
                 <h3>Access Your Course</h3>
@@ -770,6 +771,6 @@ b.disabled=false;});})();
 <script>
 document.addEventListener('click',function(e){var b=e.target.closest('[data-scroll]');if(!b)return;setTimeout(function(){var t=document.getElementById(b.getAttribute('data-scroll'));if(t)t.scrollIntoView({behavior:'smooth',block:'center'});},120);});
 </script>
-<script>document.addEventListener("submit",function(e){if(e.target.classList&&e.target.classList.contains("cbss-free-form")){e.preventDefault();var m=e.target.querySelector(".cb-free-msg");if(m)m.textContent="The Startup Strategy free module opens soon.";}});</script>
+<script type="module" src="js/cbss-free.js?v=20261203"></script>
 </body>
 </html>
