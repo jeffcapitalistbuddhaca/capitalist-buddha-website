@@ -1,0 +1,18 @@
+/* css/efra.css - Entrepreneurial Failure Risk Assessment pages.
+   Titled pink boxes use the Assessments page box (teal header band, white title), copied from assessments.html
+   (Website Handbook 9a). Everything else comes from css/style.css and css/assess.css. */
+.as-card{background:#ecd4dd;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;margin:18px 0}
+.as-top{background:#3d696a;padding:22px 24px;text-align:center}
+.as-top h2{color:#fff!important;font-size:25px!important;line-height:1.25;margin:0!important}
+.as-body{padding:24px 28px 28px}
+.as-body p{color:#2f2a2c}
+.as-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:4px 0 22px}
+.as-pills span{background:#fff;border-radius:999px;padding:6px 14px;font-size:16px;color:#2f2a2c}
+.efra-scale-line{font-size:15px;opacity:.85}
+.yn{display:flex;gap:10px;flex-wrap:wrap}.yn button{border:2px solid #967ca0;background:#fff;border-radius:999px;padding:8px 26px;font-size:18px;font-weight:600;font-family:inherit;cursor:pointer;color:#2f2a2c}.yn button.on{background:#967ca0;color:#fff}
+.yn.founders button{padding:10px 22px}
+.letter{white-space:pre-wrap}
+.check{font-weight:400!important;display:flex;gap:10px;align-items:flex-start;font-size:17px;margin:14px 0;text-align:left}
+.check input{margin-top:6px;width:18px;height:18px;flex:none}
+.jeff-todo{background:#fff3cd;border:2px dashed #c9a46a;padding:2px 6px;border-radius:6px}
+@media(max-width:768px){.as-body{padding:20px 18px 22px}}
