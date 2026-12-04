@@ -62,13 +62,13 @@ test("payment must come through EFRA_PLINK_ID, complete and paid", () => {
   assert.equal(isPaid(session(), Object.assign(ENV(), { EFRA_PLINK_ID: "" })), false);
 });
 
-test("session lookup: test key used, start email sent once to the buyer only", async () => {
+test("session lookup: test key used, start email sent once to the buyer (and one purchase notice to Jeff)", async () => {
   const env = ENV(); const net = fakeNet(session());
   const r1 = await call(env, "/api/efra/session?id=cs_test_efra1");
   assert.equal(r1.status, 200); assert.equal(r1.body.email, BUYER);
   assert.equal(net.calls.find((c) => c.url.startsWith("https://api.stripe.com/")).auth, "Bearer rk_test_FAKE");
   await call(env, "/api/efra/session?id=cs_test_efra1");
-  assert.deepEqual(net.mails.map((m) => m.to), [BUYER]);
+  assert.deepEqual(net.mails.map((m) => m.to), [BUYER, "jeff@capitalistbuddha.ca"]); // T0040: + purchase notice to Jeff
   assert.match(net.mails[0].subject, /Entrepreneurial Failure Risk Assessment: start or continue any time/);
   assert.ok(net.mails[0].html.includes(HOST + "/efra-start.html?for="), "link points at the host that served the request");
   assert.ok(env.COURSE_VIDEOS.store.has("efra/welcome/cs_test_efra1"));

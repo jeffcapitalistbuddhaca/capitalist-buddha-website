@@ -127,7 +127,7 @@ function render() {
   } else {
     // Jeff's research participation letter, word for word; the checkbox is never pre-ticked.
     h = bar() + '<div class="card"><p class="letter">' + esc(LETTER) + "</p>" +
-      '<label class="check"><input type="checkbox" id="f-consent" aria-label="Research consent"' + (rec.consent === true ? " checked" : "") + '> <span class="jeff-todo">[JEFF TO SUPPLY: the words next to the research checkbox]</span></label></div>' +
+      '<label class="check"><input type="checkbox" id="f-consent" aria-label="Research consent"' + (rec.consent === true ? " checked" : "") + '> <span>Yes, you may use my responses for this research.</span></label></div>' +
       '<p class="fine">When you continue, your report is created straight away. You will not be able to change your answers after that.</p>' + nav("See my report");
   }
   $("q-area").innerHTML = h;

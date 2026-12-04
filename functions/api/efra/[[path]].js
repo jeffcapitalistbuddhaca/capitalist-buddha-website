@@ -110,6 +110,14 @@ async function sessionEmail(url, env, context) {
           p(`Sign in with this email address (${esc(email)}). We will send you a one-time sign-in link. Your answers are saved as you go, and every question needs an answer. This questionnaire should take approximately 10–13 minutes to complete.`) +
           p("When you submit, your personal report is ready straight away, and you can book your results debrief with me from the report.") + SIGN,
       }) }),
+      // Purchase notice to Jeff (Stripe does not email him per sale), same layout as the site's other purchase notice.
+      sendMail(env, { to: ADMIN_EMAIL, name: "Jeff", subject: `New ${NAME} purchase: ${name || email}`, html: wrap({
+        pre: "A new assessment has been purchased.",
+        body: h(`New ${NAME} purchase`) +
+          p(`<b>${esc(name)}</b> (${esc(email)}) bought the full ${NAME}, ${((s.amount_total || 0) / 100).toFixed(2)} ${String(s.currency || "usd").toUpperCase()}${s.payment_status === "no_payment_required" ? " (100% promotion code)" : ""}.`) +
+          p("They have been sent their link to start. You will get another email with their report when they submit.", "; font-size:16px") +
+          (id.startsWith("cs_test_") ? p("Stripe test mode.", "; font-size:16px") : ""),
+      }) }),
       addToLists(env, email, [], { SOURCE: "efra" }),
     ]).catch((e) => console.log("efra welcome:", e && e.message)));
   }
