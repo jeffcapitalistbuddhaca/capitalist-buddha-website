@@ -8,7 +8,9 @@
 //   POST /api/cbss/free-signup  {email, consent, website, source}   start 30 free days of Module 15
 //
 // Records (private, in the CBSS_VIDEOS bucket, never served, never overwritten or deleted):
-//   enrol/<email>.json   {email, session, paid_at, expires_at}
+//   enrol/<email>.json   {email, session, paid_at, expires_at}   first purchase
+//   enrol/<email>/<session id>.json                               each later purchase (repurchase, same rule as Course 1:
+//                                                                 6 months from each payment; access while any is active)
 //   free/<email>.json    {email, started}
 //   welcome/<session id> marker: welcome email sent
 //
@@ -17,10 +19,11 @@
 
 import { jwtVerify, importX509 } from "jose";
 import { CBSS_MODULES } from "../../../lib/cbss-modules.js";
-import { wrap, p, ul, box, btn, SIGN, hello, sendEmail, addToLists } from "../../../lib/email.js";
+import { wrap, p, h, ul, box, btn, SIGN, hello, esc, sendEmail, addToLists, ADMIN_EMAIL } from "../../../lib/email.js";
+import { queue, inDays, courseFollowupDate } from "../../../lib/followups.js";
 import {
   stripeKeyFor, validSessionId, claimProblem, enrolmentFor, enrolmentActive, freeDaysLeft,
-  enrolKey, freeKey, mediaKeyOk, mediaModule, FREE_MODULE_ID,
+  enrolKey, enrolSessionKey, enrolPrefix, bestEnrolment, freeKey, mediaKeyOk, mediaModule, FREE_MODULE_ID,
 } from "../../../lib/cbss.js";
 
 const GOOGLE_CERTS_URL =
@@ -64,10 +67,15 @@ async function claim(context, b) {
 
   const rec = enrolmentFor(s);
   const ek = enrolKey(rec.email);
-  const existing = await env.CBSS_VIDEOS.get(ek);
-  let enrolment = rec;
-  if (existing) enrolment = await existing.json(); // never overwrite an existing enrolment
-  else await env.CBSS_VIDEOS.put(ek, JSON.stringify(rec), { httpMetadata: { contentType: "application/json" } });
+  const meta = { httpMetadata: { contentType: "application/json" } };
+  const first = await readJson(env, ek);
+  if (!first) await env.CBSS_VIDEOS.put(ek, JSON.stringify(rec), meta);
+  else if (first.session !== id) {
+    // Repurchase: its own record (6 months from this payment); existing records are never overwritten.
+    const sk = enrolSessionKey(rec.email, id);
+    if (!(await env.CBSS_VIDEOS.head(sk))) await env.CBSS_VIDEOS.put(sk, JSON.stringify(rec), meta);
+  }
+  const enrolment = bestEnrolment(await enrolments(env, rec.email)) || rec;
 
   // Welcome email: once per checkout session
   const marker = "welcome/" + id;
@@ -77,7 +85,10 @@ async function claim(context, b) {
     const origin = new URL(request.url).origin;
     context.waitUntil(Promise.all([
       sendEmail(env, { to: rec.email, name, subject: "Welcome to Conscious Business: Startup Strategy", html: welcomeHtml(name, origin) }),
+      sendEmail(env, { to: ADMIN_EMAIL, name: "Jeff", subject: `New Startup Strategy purchase: ${name || rec.email}`, html: adminHtml(s, name, rec.email) }),
       addToLists(env, rec.email, [], { SOURCE: "cbss" }),
+      // 30 days after purchase (Course 1's email D, CBSS wording); skipped if they already bought the assessment.
+      env.COURSE_VIDEOS ? queue(env, "SD", rec.email, name, courseFollowupDate((s.created || 0) * 1000)) : null,
     ]).catch((e) => console.log("cbss welcome:", e && e.message)));
   }
   return json({ ok: true, email: rec.email, expires_at: enrolment.expires_at });
@@ -100,6 +111,19 @@ function welcomeHtml(name, origin) {
   });
 }
 
+// Purchase notice to Jeff (Stripe does not email him per sale). Same layout as book.js's "New one-on-one purchase".
+function adminHtml(s, name, email) {
+  const amount = ((s.amount_total || 0) / 100).toFixed(2) + " " + String(s.currency || "usd").toUpperCase();
+  const how = s.payment_status === "no_payment_required" ? " (100% promotion code)" : "";
+  const mode = String(s.id || "").startsWith("cs_test_") ? p("Stripe test mode.", "; font-size:16px") : "";
+  return wrap({
+    pre: "A new student has enrolled.",
+    body: h("New Startup Strategy purchase") +
+      p(`<b>${esc(name)}</b> (${esc(email)}) bought Conscious Business: Startup Strategy, ${amount}${how}.`) +
+      p("They have been sent their welcome email and can now create their account and open the course.", "; font-size:16px") + mode,
+  });
+}
+
 // ---------- Status and modules ----------
 
 async function readJson(env, key) {
@@ -108,8 +132,24 @@ async function readJson(env, key) {
   try { return await o.json(); } catch (_) { return null; }
 }
 
+// Every purchase record for this email: the first (enrol/<email>.json) and any repurchases (enrol/<email>/...).
+async function enrolments(env, email) {
+  const out = [];
+  const first = await readJson(env, enrolKey(email));
+  if (first) out.push(first);
+  if (typeof env.CBSS_VIDEOS.list === "function") {
+    let cursor;
+    do {
+      const l = await env.CBSS_VIDEOS.list({ prefix: enrolPrefix(email), cursor });
+      for (const o of l.objects || []) { const r = await readJson(env, o.key); if (r) out.push(r); }
+      cursor = l.truncated ? l.cursor : undefined;
+    } while (cursor);
+  }
+  return out;
+}
+
 async function statusOf(email, env) {
-  const enrol = await readJson(env, enrolKey(email));
+  const enrol = bestEnrolment(await enrolments(env, email));
   const enrolled = enrolmentActive(enrol);
   const free = enrolled ? null : await readJson(env, freeKey(email));
   const daysLeft = free ? freeDaysLeft(free) : 0;
@@ -194,6 +234,13 @@ async function freeSignup(env, data) {
     await env.CBSS_VIDEOS.put(key, JSON.stringify({ email, started: new Date().toISOString() }), {
       httpMetadata: { contentType: "application/json" },
     });
+    // Follow-ups on day 15 and day 29, same as the Course 1 free module (skipped if they buy this course)
+    if (env.COURSE_VIDEOS) {
+      try {
+        await queue(env, "SB", email, "", inDays(15));
+        await queue(env, "SC", email, "", inDays(29));
+      } catch (e) { console.log("cbss followup queue:", e && e.message); }
+    }
   }
   // Same Brevo list as the Course 1 free module, tagged as the CBSS free module.
   if (env.FREE_LIST_ID) {
