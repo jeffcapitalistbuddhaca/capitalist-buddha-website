@@ -1,7 +1,7 @@
 // js/cbss-free.js - index.html: the Startup Strategy free module form (.cbss-free-form, Module 15, 30 days)
 // and, on the "Log in" tab, a link to Conscious Business: Startup Strategy for signed-in buyers.
 // Course 1 (js/free.js, js/auth.js) is unchanged except auth.js asking window.cbCbssCheck before showing the login form.
-import { auth, sendLink } from "./cbss-auth.js?v=20261203";
+import { auth, sendLink } from "./cbss-auth.js?v=20261204a";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 
 const COURSE = "/startup-strategy-course.html";

@@ -4,7 +4,7 @@
 // Videos and panels come only from /api/cbss/media/<key>?token=<Firebase ID token>.
 // Buyers log in with email + password (same as the Course 1 "Log in" tab; "Forgot password?" -> reset-password.html).
 // Free-module sign-ups can still ask for a one-time sign-in link.
-import { auth, sendLink, isLinkSignIn, savedEmail, finishLink, cbssApi } from "./cbss-auth.js?v=20261203";
+import { auth, sendLink, isLinkSignIn, savedEmail, finishLink, cbssApi } from "./cbss-auth.js?v=20261204a";
 import { onAuthStateChanged, signOut, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 
 const $ = (id) => document.getElementById(id);
@@ -123,12 +123,15 @@ function renderFree(m, daysLeft, token) {
 
 async function load(user) {
   note("<p>One moment&hellip;</p>");
+  const who = `<p class="cb-free-note">Signed in as ${escapeHtml(user.email)}. <a href="#" class="cbss-logout">Not you?</a></p>`;
+  // Same as Course 1 (js/auth.js): get the latest account details and a fresh token. A token from before the
+  // email was confirmed still says email_verified=false for up to an hour, and the server refuses it.
+  try { await user.reload(); await user.getIdToken(true); } catch (err) { console.error("Could not refresh login:", err); }
   let d;
   try { d = await cbssApi(user, "modules"); }
-  catch (e) { note("<p>Sorry, that didn't work. Please refresh the page.</p>"); return; }
+  catch (e) { console.error(e); note(who + loadError(e)); return; }
   const token = await user.getIdToken();
   const st = d.status || {};
-  const who = `<p class="cb-free-note">Signed in as ${escapeHtml(user.email)}. <a href="#" class="cbss-logout">Not you?</a></p>`;
   if (st.enrolled) { renderCourse(d.modules, token); return; }
   if (st.free && d.modules.length) { renderFree(d.modules[0], st.daysLeft, token); return; }
   if (st.started) {
@@ -136,6 +139,14 @@ async function load(user) {
   } else {
     note(who + `<p>No active purchase found for this email address.</p><p><a href="startup-strategy.html">See the course</a></p>`);
   }
+}
+
+// The real reason the course could not be opened (Course 1 wording where it has one).
+function loadError(e) {
+  if (e.reason === "not_verified") return "<p>Please confirm your email first: click the link in the email we sent you, then refresh this page.</p>";
+  if (e.status === 401) return `<p>Your sign-in has expired. Please <a href="#" class="cbss-logout">log in again</a>.</p>`;
+  if (e.status) return `<p>Sorry, the course could not be loaded (error ${Number(e.status)}). Please refresh the page.</p>`;
+  return "<p>Sorry, we could not reach the course server. Please check your connection and refresh the page.</p>";
 }
 
 function escapeHtml(s) {

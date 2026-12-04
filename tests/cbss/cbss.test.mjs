@@ -149,3 +149,45 @@ test("free signup: honeypot, consent, record once", async () => {
   assert.equal(second.body.already, true);
   assert.equal(env.CBSS_VIDEOS.store.get("free/jeff+cbsstest@capitalistbuddha.ca.json"), rec);
 });
+
+// T0045: Jeff's Test A. Buyer jeff+cbss1@... (plus sign) created a password account, confirmed the email and opened
+// the course page, which showed the generic error. Purchase with '+' and capitals must be found by the modules
+// route, and a token minted before the email was confirmed must be answered with a clear reason.
+async function runModules(env, payload) {
+  const now = Math.floor(Date.now() / 1000);
+  globalThis.__joseVerify = async () => {
+    if (payload === "expired") { const e = new Error("\"exp\" claim timestamp check failed"); e.code = "ERR_JWT_EXPIRED"; throw e; }
+    return Object.assign({ sub: "uid1", iat: now - 60, auth_time: now - 60, exp: now + 3000 }, payload);
+  };
+  globalThis.fetch = async () => new Response("{}", { status: 200 }); // Google certificates
+  try {
+    const r = await onRequest({
+      request: new Request("https://x.pages.dev/api/cbss/modules", { headers: { authorization: "Bearer a.b.c" } }),
+      env: Object.assign(env, { FIREBASE_AUTH_PROJECT_ID: "proj" }), waitUntil() {},
+    });
+    return { status: r.status, body: await r.json() };
+  } finally { delete globalThis.__joseVerify; }
+}
+
+test("modules: purchase with '+' and capitals is found by the signed-in (lowercase or mixed-case) email", async () => {
+  const env = ENV();
+  env.CBSS_VIDEOS.list = async () => ({ objects: [], truncated: false });
+  await runClaim(env, session({ created: Math.floor(Date.now() / 1000), customer_details: { email: "Jeff+CBSS1@CapitalistBuddha.ca", name: "T" } }));
+  assert.ok(env.CBSS_VIDEOS.store.has("enrol/jeff+cbss1@capitalistbuddha.ca.json"));
+  for (const email of ["jeff+cbss1@capitalistbuddha.ca", "Jeff+CBSS1@capitalistbuddha.ca"]) {
+    const r = await runModules(env, { email, email_verified: true });
+    assert.equal(r.status, 200);
+    assert.equal(r.body.status.enrolled, true);
+    assert.ok(r.body.modules.length > 1);
+  }
+});
+
+test("modules: token from before the email was confirmed -> 401 not_verified; expired token -> 401 expired", async () => {
+  const env = ENV();
+  const unverified = await runModules(env, { email: "jeff+cbss1@capitalistbuddha.ca", email_verified: false });
+  assert.deepEqual([unverified.status, unverified.body.error, unverified.body.reason], [401, "login", "not_verified"]);
+  const expired = await runModules(env, "expired");
+  assert.deepEqual([expired.status, expired.body.reason], [401, "expired"]);
+  const none = await onRequest({ request: new Request("https://x.pages.dev/api/cbss/modules"), env, waitUntil() {} });
+  assert.deepEqual([none.status, (await none.json()).reason], [401, "no_token"]);
+});

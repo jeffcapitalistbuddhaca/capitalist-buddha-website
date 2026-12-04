@@ -39,7 +39,7 @@ export async function onRequest(context) {
     if (route.startsWith("media/") && (request.method === "GET" || request.method === "HEAD")) return await media(request, env, url, route);
 
     const user = await currentUser(request.headers.get("authorization"), env);
-    if (!user) return json({ error: "login" }, 401);
+    if (user.reason) return json({ error: "login", reason: user.reason }, 401);
     if (route === "status" && request.method === "GET") return json(await statusOf(user.email, env));
     if (route === "modules" && request.method === "GET") return await modules(user.email, env);
     return json({ error: "not_found" }, 404);
@@ -177,7 +177,7 @@ async function media(request, env, url, route) {
   if (!mediaKeyOk(key)) return new Response("Not found.", { status: 404 });
 
   const user = await currentUser("Bearer " + (url.searchParams.get("token") || ""), env);
-  if (!user) return new Response("Please sign in to watch this video.", { status: 401 });
+  if (user.reason) return new Response("Please sign in to watch this video.", { status: 401 });
   const st = await statusOf(user.email, env);
   const allowed = st.enrolled || (st.free && mediaModule(key) === FREE_MODULE_ID);
   if (!allowed) return new Response("No active enrolment found for this email address.", { status: 403 });
@@ -258,15 +258,21 @@ function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 }
 
+// Returns {email, uid}, or {reason} so the page can say why (no_token, not_verified, expired, invalid).
+// not_verified: a token minted before the email was confirmed (the page refreshes it before calling).
 async function currentUser(authHeader, env) {
   const h = String(authHeader || "");
   const token = h.startsWith("Bearer ") ? h.slice(7) : "";
-  if (!token) return null;
+  if (!token) return { reason: "no_token" };
   try {
     const p = await verifyFirebaseIdToken(token, env.FIREBASE_AUTH_PROJECT_ID);
-    if (!p.email || p.email_verified !== true) return null;
+    if (!p.email) return { reason: "invalid" };
+    if (p.email_verified !== true) return { reason: "not_verified" };
     return { email: String(p.email).trim().toLowerCase(), uid: p.sub };
-  } catch (_) { return null; }
+  } catch (e) {
+    console.log("cbss token:", e && (e.code || e.message));
+    return { reason: (e && (e.code === "ERR_JWT_EXPIRED" || e.message === "Token expired")) ? "expired" : "invalid" };
+  }
 }
 
 // Same Firebase ID token check as the video, assess and report functions.

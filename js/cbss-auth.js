@@ -34,9 +34,15 @@ export async function finishLink(email, cleanPath) {
   history.replaceState(null, "", cleanPath);
 }
 
+// On failure throws an Error with .status and .reason (the server's reason: not_verified, expired, ...).
 export async function cbssApi(user, path) {
   const token = await user.getIdToken();
   const r = await fetch("/api/cbss/" + path, { headers: { authorization: "Bearer " + token } });
-  if (!r.ok) throw new Error("cbss " + path + " " + r.status);
+  if (!r.ok) {
+    const e = new Error("cbss " + path + " " + r.status);
+    e.status = r.status;
+    try { e.reason = (await r.json()).reason || ""; } catch (_) { e.reason = ""; }
+    throw e;
+  }
   return r.json();
 }
