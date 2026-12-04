@@ -1,8 +1,8 @@
 // js/cbss-free.js - index.html: the Startup Strategy free module form (.cbss-free-form, Module 15, 30 days)
 // and, on the "Log in" tab, a link to Conscious Business: Startup Strategy for signed-in buyers.
-// Course 1 (js/free.js, js/auth.js) is unchanged except one line in auth.js that reads window.cbCbssEnrolled.
+// Course 1 (js/free.js, js/auth.js) is unchanged except auth.js asking window.cbCbssCheck before showing the login form.
 import { auth, sendLink } from "./cbss-auth.js?v=20261203";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 
 const COURSE = "/startup-strategy-course.html";
 
@@ -36,20 +36,34 @@ document.querySelectorAll(".cbss-free-form").forEach((form) => {
   });
 });
 
-// 2. "Log in" tab: show the Startup Strategy link to enrolled buyers
+// 2. "Log in" tab: show the Startup Strategy link to enrolled buyers (one account covers both courses).
+// window.cbCbssCheck(user) is also used by js/auth.js, so the CBSS status is fetched once per sign-in.
+let checked = { uid: null, p: null };
+window.cbCbssCheck = (user) => {
+  if (!user || !user.emailVerified) return Promise.resolve(false);
+  if (checked.uid !== user.uid || !checked.p) {
+    checked = { uid: user.uid, p: (async () => {
+      try {
+        const r = await fetch("/api/cbss/status", { headers: { authorization: "Bearer " + (await user.getIdToken()) } });
+        if (!r.ok) return false;
+        return !!(await r.json()).enrolled;
+      } catch (_) { return false; }
+    })() };
+  }
+  return checked.p;
+};
 const owned = document.getElementById("cbss-owned");
 onAuthStateChanged(auth, async (user) => {
   window.cbCbssEnrolled = false;
   if (owned) owned.hidden = true;
-  if (!user || !user.emailVerified) return;
-  try {
-    const r = await fetch("/api/cbss/status", { headers: { authorization: "Bearer " + (await user.getIdToken()) } });
-    if (!r.ok) return;
-    const st = await r.json();
-    window.cbCbssEnrolled = !!st.enrolled;
-    if (owned) owned.hidden = !st.enrolled;
-    // Course 1's "signed in with free access" line does not apply to a Startup Strategy buyer
-    const lm = document.getElementById("login-message");
-    if (st.enrolled && lm && lm.textContent.startsWith("You're signed in with free access")) lm.textContent = "";
-  } catch (_) {}
+  if (!user) { checked = { uid: null, p: null }; return; }
+  const enrolled = await window.cbCbssCheck(user);
+  window.cbCbssEnrolled = enrolled;
+  if (owned) owned.hidden = !enrolled;
+  // Course 1's "signed in with free access" line does not apply to a Startup Strategy buyer
+  const lm = document.getElementById("login-message");
+  if (enrolled && lm && lm.textContent.startsWith("You're signed in with free access")) lm.textContent = "";
 });
+
+const out = document.getElementById("cbss-only-logout");
+if (out) out.addEventListener("click", () => signOut(auth));

@@ -35,11 +35,14 @@
                 <h3>Access Your Course</h3>
                 <p id="cbss-signin-text">Conscious Business: Startup Strategy</p>
                 <form id="login-form">
-                    <input type="email" id="login-email" name="email" placeholder="Email" autocomplete="email" required>
+                    <input type="email" id="login-email" name="email" placeholder="Email" autocomplete="username" required>
+                    <input type="password" id="login-password" name="password" placeholder="Password" autocomplete="current-password">
                     <input type="text" id="login-website" class="cb-free-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-                    <button type="submit">Send my sign-in link</button>
+                    <button type="submit">Login</button>
                 </form>
                 <p id="login-message" class="login-message" aria-live="polite"></p>
+                <p><a href="/reset-password.html?course=cbss">Forgot password?</a></p>
+                <p class="cb-free-note">Free module? <a href="#" id="login-link">Email me a sign-in link instead</a></p>
             </div>
 
             <div id="cbss-confirm" class="login-form-wrapper" hidden>
@@ -108,6 +111,6 @@
         <p>&copy; 2026 The Professor Inc. All rights reserved.</p>
     </footer>
 <script>(function(){var n=document.querySelector('nav.tabs'),b=document.querySelector('.cb-menu-toggle');if(!n||!b)return;b.addEventListener('click',function(){var o=n.classList.toggle('cb-open');b.setAttribute('aria-expanded',o?'true':'false');});})();</script>
-<script type="module" src="js/cbss-course.js?v=20261203"></script>
+<script type="module" src="js/cbss-course.js?v=20261204"></script>
 </body>
 </html>

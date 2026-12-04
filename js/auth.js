@@ -69,6 +69,15 @@ onAuthStateChanged(auth, async (user) => {
       if (r.ok) { const st = await r.json(); paid = st.paid; }
     } catch (e) {}
     if (!paid) {
+      // One account covers both courses: a Startup Strategy owner without Course 1 sees their course link
+      // (js/cbss-free.js) instead of the login form. Everyone else: exactly as before.
+      if (window.cbCbssCheck && (await window.cbCbssCheck(user))) {
+        courseOverview.style.display = "none";
+        loginContainer.style.display = "none";
+        const only = document.getElementById("cbss-only");
+        if (only) { document.getElementById("cbss-only-email").textContent = user.email; only.hidden = false; }
+        return;
+      }
       courseOverview.style.display = "none";
       loginContainer.style.display = "block";
       if (loginMessage) loginMessage.textContent = window.cbCbssEnrolled ? "" : "You're signed in with free access. Open the Free module tab, or enrol to unlock the full course.";
@@ -78,6 +87,8 @@ onAuthStateChanged(auth, async (user) => {
     courseOverview.style.display = "block";
     await window.loadModules();
   } else {
+    const only = document.getElementById("cbss-only");
+    if (only) only.hidden = true;
     courseOverview.style.display = "none";
     loginContainer.style.display = "block";
     const list = document.getElementById("modules-list");

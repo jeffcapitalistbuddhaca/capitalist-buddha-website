@@ -2,8 +2,10 @@
 // Enrolled buyers see all 15 modules (same module list as the Course 1 "Log in" tab).
 // Free sign-ups see Module 15 for 30 days (same layout as the Course 1 free module).
 // Videos and panels come only from /api/cbss/media/<key>?token=<Firebase ID token>.
+// Buyers log in with email + password (same as the Course 1 "Log in" tab; "Forgot password?" -> reset-password.html).
+// Free-module sign-ups can still ask for a one-time sign-in link.
 import { auth, sendLink, isLinkSignIn, savedEmail, finishLink, cbssApi } from "./cbss-auth.js?v=20261203";
-import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+import { onAuthStateChanged, signOut, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 
 const $ = (id) => document.getElementById(id);
 const PAGE = "/startup-strategy-course.html";
@@ -141,13 +143,33 @@ function escapeHtml(s) {
 }
 
 // ---------- Sign-in ----------
+// Email + password (Course 1 js/auth.js wording)
 $("login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   if ($("login-website").value) return; // spam trap
   const msg = $("login-message");
   const email = $("login-email").value.trim();
+  if (!$("login-password").value) { msg.textContent = "Please enter your password, or use \"Forgot password?\"."; return; }
+  msg.textContent = "";
+  try {
+    await signInWithEmailAndPassword(auth, email, $("login-password").value);
+    const u = auth.currentUser;
+    if (u && !u.emailVerified) msg.textContent = "Please confirm your email first: click the link in the email we sent you, then log in again.";
+    // onAuthStateChanged below opens the course.
+  } catch (err) {
+    console.error("Login error:", err.code, err.message);
+    msg.textContent = "Email or password is incorrect. Use \"Forgot password?\" if you need a new password.";
+  }
+});
+
+// One-time sign-in link (free module)
+$("login-link").addEventListener("click", async (e) => {
+  e.preventDefault();
+  if ($("login-website").value) return; // spam trap
+  const msg = $("login-message");
+  const email = $("login-email").value.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = "Please enter a valid email address."; return; }
-  const btn = e.target.querySelector("button"); btn.disabled = true; msg.textContent = "Sending...";
+  const btn = e.target; btn.style.pointerEvents = "none"; msg.textContent = "Sending...";
   try {
     await sendLink(email, PAGE);
     msg.textContent = "Check your inbox (and spam folder) for an email with a sign-in link. Open it on this device.";
@@ -155,7 +177,7 @@ $("login-form").addEventListener("submit", async (e) => {
     console.error(err);
     msg.textContent = "Sorry, that didn't work. Please check the email address and try again.";
   }
-  btn.disabled = false;
+  btn.style.pointerEvents = "";
 });
 
 document.addEventListener("click", (e) => {

@@ -444,6 +444,7 @@ nav.tabs a.tab-btn{text-decoration:none}
         <!-- LOGIN TAB -->
         <section id="login" class="tab-content login-section">
             <p id="cbss-owned" hidden style="text-align:center"><a class="v3-btn" href="startup-strategy-course.html">Conscious Business: Startup Strategy &rarr;</a></p>
+            <p id="cbss-only" hidden style="text-align:center">Signed in as <span id="cbss-only-email"></span>. <button type="button" id="cbss-only-logout">Log out</button></p>
             <div id="login-form-container" class="login-form-wrapper">
                 <img src="images/chakras.png" alt="Chakras" class="login-form-chakras">
                 <h3>Access Your Course</h3>
@@ -621,7 +622,7 @@ nav.tabs a.tab-btn{text-decoration:none}
 
     <script src="https://js.stripe.com/v3/"></script>
     <script src="js/main.js?v=20261108gn"></script>
-    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/auth.js?v=20261204"></script>
     <script type="module" src="js/free.js?v=20261118a"></script>
     <script>
     (function () {
@@ -771,6 +772,6 @@ b.disabled=false;});})();
 <script>
 document.addEventListener('click',function(e){var b=e.target.closest('[data-scroll]');if(!b)return;setTimeout(function(){var t=document.getElementById(b.getAttribute('data-scroll'));if(t)t.scrollIntoView({behavior:'smooth',block:'center'});},120);});
 </script>
-<script type="module" src="js/cbss-free.js?v=20261203"></script>
+<script type="module" src="js/cbss-free.js?v=20261204"></script>
 </body>
 </html>
