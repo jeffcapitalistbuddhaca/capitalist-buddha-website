@@ -7,5 +7,11 @@ Disallow: /confirmation.html
 Disallow: /reset-password.html
 Disallow: /assessment-report.html
 Disallow: /book.html
+Disallow: /efra-report.html
+Disallow: /efra-start.html
+Disallow: /assessment-start.html
+Disallow: /startup-strategy-start.html
+Disallow: /startup-strategy-course.html
+Disallow: /404.html
 
 Sitemap: https://capitalistbuddha.ca/sitemap.xml
