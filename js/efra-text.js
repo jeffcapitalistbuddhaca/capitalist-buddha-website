@@ -176,10 +176,10 @@ export const REPORT_DIMS = [
  },
  {
   "name": "Erosion of Entrepreneurial Engagement",
-  "measures": "This measures how emotionally invested and motivated you still is in building and growing your venture.",
+  "measures": "This measures how emotionally invested and motivated you still are in building and growing your venture.",
   "low": "You are highly engaged and emotionally invested, with strong motivation to keep building and growing. Recommended Targeted Intervention: (1) Channel your passion into disciplined execution and clear goal-tracking so enthusiasm translates into results. (2) Build in emotional regulation practices to sustain performance through the inevitable highs and lows.",
   "moderate": "Your enthusiasm is real but inconsistent, and may dip noticeably during setbacks or growth-stage pressure. Recommended Targeted Intervention: (1) Work on strengthening your sense of identity as a founder — it's a strong predictor of sustained engagement. (2) Increase autonomy and variety in day-to-day work to keep intrinsic motivation alive.",
-  "high": "You are showing signs of disengagement, including reduced motivation and weaker identification with you role. Recommended Targeted Intervention: (1) Reconnect the day-to-day work with what originally motivated you — alignment with personal meaning rebuilds engagement. (2) Actively manage workload and role overload, since excessive strain is likely driving the disengagement.",
+  "high": "You are showing signs of disengagement, including reduced motivation and weaker identification with your role. Recommended Targeted Intervention: (1) Reconnect the day-to-day work with what originally motivated you — alignment with personal meaning rebuilds engagement. (2) Actively manage workload and role overload, since excessive strain is likely driving the disengagement.",
   "key": "engage"
  },
  {
@@ -192,7 +192,7 @@ export const REPORT_DIMS = [
  },
  {
   "name": "Strategic Inflexibility",
-  "measures": "This measures how willing and able you is to change strategy, pivot, or adjust the business model when the market calls for it.",
+  "measures": "This measures how willing and able you are to change strategy, pivot, or adjust the business model when the market calls for it.",
   "low": "You adapt strategy readily when the environment changes, responding proactively rather than waiting to be forced. Recommended Targeted Intervention: (1) Keep a clear strategic direction even while staying flexible, so adaptability doesn't turn into drift. (2) Build sensing, learning, and reconfiguration into your regular operating rhythm to sustain your edge.",
   "moderate": "You can adjust course, but it tends to be reactive rather than proactive, and inconsistent. Recommended Targeted Intervention: (1) Build in regular environmental scanning so you catch shifts before you're forced to react. (2) Develop the ability to reallocate resources quickly as conditions change.",
   "high": "You are showing real resistance to changing direction, even when market or performance signals suggest it is needed. Recommended Targeted Intervention: (1) Build the capability to sense new opportunities and reconfigure resources quickly rather than defending the current plan. (2) Push decision-making authority further down so the organization can respond faster than a single decision-maker allows.",
@@ -208,10 +208,10 @@ export const REPORT_DIMS = [
  },
  {
   "name": "Resilience Depletion",
-  "measures": "This measures how quickly you bounce back from setbacks and sustains energy through prolonged uncertainty.",
-  "low": "You recover from setbacks quickly and sustains motivation even under real pressure. Recommended Targeted Intervention: (1) Keep building in recovery time even when things are going well — resilience needs maintenance, not just a crisis to prove it. (2) Maintain a supportive social network; continued access to emotional and informational support reinforces resilience.",
+  "measures": "This measures how quickly you bounce back from setbacks and sustain energy through prolonged uncertainty.",
+  "low": "You recover from setbacks quickly and sustain motivation even under real pressure. Recommended Targeted Intervention: (1) Keep building in recovery time even when things are going well — resilience needs maintenance, not just a crisis to prove it. (2) Maintain a supportive social network; continued access to emotional and informational support reinforces resilience.",
   "moderate": "You cope fine with routine stress, but crises or extended uncertainty could wear you down faster than expected. Recommended Targeted Intervention: (1) Work on emotional regulation skills now, before a crisis forces the issue. (2) Anticipate likely setbacks in advance so you're not caught flat-footed when one hits.",
-  "high": "You's capacity to recover from setbacks is significantly depleted right now, raising the risk of disengagement under pressure. Recommended Targeted Intervention: (1) Prioritize active, problem-focused coping strategies rather than pushing through on willpower alone. (2) Lean on your support network now — this is the moment to rebuild psychological reserves, not defer it.",
+  "high": "Your capacity to recover from setbacks is significantly depleted right now, raising the risk of disengagement under pressure. Recommended Targeted Intervention: (1) Prioritize active, problem-focused coping strategies rather than pushing through on willpower alone. (2) Lean on your support network now — this is the moment to rebuild psychological reserves, not defer it.",
   "key": "resil"
  },
  {
@@ -224,7 +224,7 @@ export const REPORT_DIMS = [
  },
  {
   "name": "Burnout",
-  "measures": "This measures how emotionally exhausted and depleted you is from the sustained demands of running your venture.",
+  "measures": "This measures how emotionally exhausted and depleted you are from the sustained demands of running your venture.",
   "low": "You are maintaining strong energy and engagement despite the demands of the business. Recommended Targeted Intervention: (1) Maintain existing recovery habits and work-life boundaries so a growth phase doesn't quietly erode them. (2) Keep an eye on growth-related strain — burnout risk can increase even for highly engaged founders during scaling.",
   "moderate": "You are experiencing intermittent exhaustion, particularly during stretches of high pressure. Recommended Targeted Intervention: (1) Get proactive about monitoring workload before intermittent exhaustion becomes chronic. (2) Build more autonomy and meaningful variety into day-to-day work to counter the fatigue.",
   "high": "You are showing signs of significant burnout, including chronic exhaustion and reduced enthusiasm, likely affecting clear thinking. Recommended Targeted Intervention: (1) Redesign the workload and clarify role boundaries now — this needs direct intervention, not just better coping. (2) Protect real recovery and detachment time, and lean on the support network rather than pushing through alone.",
