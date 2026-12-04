@@ -68,7 +68,7 @@ nav.tabs a.tab-btn{text-decoration:none}
 .v3-car .track::-webkit-scrollbar{display:none}
 .v3-car .track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
 .v3-car .dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}
-.v3-car .dots span{width:9px;height:9px;border-radius:50%;background:#fff;opacity:.6}.v3-car .dots span:first-child{opacity:1}
+.v3-car .dots button{width:11px;height:11px;border-radius:50%;border:none;padding:0;background:#fff;opacity:.6;cursor:pointer}.v3-car .dots button.active{opacity:1}
 .cb-free-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1000px;margin:10px auto 0;align-items:stretch}
 @media(max-width:860px){.cb-free-grid{grid-template-columns:1fr;max-width:560px}}
 .cb-free-col{display:flex;flex-direction:column}
@@ -683,6 +683,59 @@ nav.tabs a.tab-btn{text-decoration:none}
         track.addEventListener('touchend', restart, { passive: true });
         restart();
     })();
+    </script>
+    <script>
+    // Course card picture carousels (.v3-car): same pattern as the review carousel above
+    document.querySelectorAll('.v3-car').forEach(function (car) {
+        var track = car.querySelector('.track');
+        var slides = track ? track.querySelectorAll('img') : [];
+        var dotsBox = car.querySelector('.dots');
+        if (!track || slides.length < 2 || !dotsBox) return;
+        var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var i = 0, timer, t, paused = false, dots = [];
+        dotsBox.innerHTML = '';
+        slides.forEach(function (_, n) {
+            var d = document.createElement('button');
+            d.type = 'button';
+            d.className = n === 0 ? 'active' : '';
+            d.setAttribute('aria-label', 'Show picture ' + (n + 1));
+            d.addEventListener('click', function () { show(n); restart(); });
+            dotsBox.appendChild(d);
+            dots.push(d);
+        });
+        function mark(n) {
+            dots[i].classList.remove('active');
+            i = n;
+            dots[i].classList.add('active');
+        }
+        function show(n) {
+            n = (n + slides.length) % slides.length;
+            track.scrollTo({ left: n * track.clientWidth, behavior: still.matches ? 'auto' : 'smooth' });
+            mark(n);
+        }
+        function restart() {
+            clearInterval(timer);
+            if (still.matches || paused) return;
+            timer = setInterval(function () { if (track.clientWidth) show(i + 1); }, 5000); // skip while its tab is hidden
+        }
+        function pause() { paused = true; clearInterval(timer); }
+        function resume() { paused = false; restart(); }
+        car.addEventListener('mouseenter', pause);
+        car.addEventListener('mouseleave', resume);
+        car.addEventListener('focusin', pause);
+        car.addEventListener('focusout', resume);
+        // Phones: native finger swipe (the track scrolls sideways); keep dots in step
+        track.addEventListener('scroll', function () {
+            clearTimeout(t);
+            t = setTimeout(function () {
+                var n = Math.round(track.scrollLeft / track.clientWidth);
+                if (n !== i && n >= 0 && n < slides.length) mark(n);
+            }, 80);
+        }, { passive: true });
+        track.addEventListener('touchstart', pause, { passive: true });
+        track.addEventListener('touchend', resume, { passive: true });
+        restart();
+    });
     </script>
     <script>
     // Back/forward buttons move between tabs instead of leaving the site
