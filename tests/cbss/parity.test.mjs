@@ -191,7 +191,9 @@ test("1. reset page: course=cbss uses CBSS wording; without it the Course 1 call
   const html = read("reset-password.html");
   assert.ok(html.includes('sendBrandedAuthEmail("reset", email, location.origin + "/?tab=login")'));
   assert.ok(html.includes('sendBrandedAuthEmail("reset", email, location.origin + back, "cbss")'));
-  assert.ok(html.includes('href="/?tab=login" id="reset-back"'));
+  // T0050: the page-level "Back to login" link was replaced by the top menu; with ?course=cbss its Log in link points back to the CBSS course page.
+  assert.ok(html.includes('<a class="tab-btn" href="/#login">Log in</a>'));
+  assert.ok(html.includes(`if (cbss) { const login = document.querySelector('nav.tabs a[href="/#login"]'); if (login) login.href = back; }`));
 });
 test("1. Log in tab: CBSS-only owners see their course instead of the login form", () => {
   const html = read("index.html"), auth = read("js/auth.js"), free = read("js/cbss-free.js");

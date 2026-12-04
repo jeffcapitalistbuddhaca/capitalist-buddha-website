@@ -16,14 +16,14 @@
         .bk-list li { margin: 0 0 12px; text-align: center; }
         .calendly-inline-widget { min-width: 300px; height: 720px; }
     </style>
-</head>
+<style>nav.tabs a.tab-btn{text-decoration:none}</style></head>
 <body>
     <div class="cb-bg" aria-hidden="true">
         <img src="images/prayer-flags.png" alt="" class="cb-bg-flags">
         <span class="cb-bg-emblem"></span>
         <img src="images/botanical-left.png" alt="" class="cb-bg-leaf cb-bg-leaf-l">
         <img src="images/botanical-right-2.png" alt="" class="cb-bg-leaf cb-bg-leaf-r">
-    </div>
+    </div><nav class="tabs"><button class="cb-menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><a class="tab-btn" href="/#home">Home</a><a class="tab-btn" href="/#courses-all">Courses</a><a class="tab-btn" href="/#free">Free modules</a><a class="tab-btn" href="assessments.html">Assessments</a><a class="tab-btn" href="research.html">Research</a><a class="tab-btn" href="/#professor">About</a><a class="tab-btn" href="/#login">Log in</a></nav>
     <main class="fa" id="bk">
         <h1 id="bk-title">One moment&hellip;</h1>
         <div id="bk-body"><p>Loading your booking links.</p></div>
@@ -91,5 +91,6 @@
   if (!id) noPurchase(); else load(0);
 })();
 </script>
+<script>(function(){var n=document.querySelector('nav.tabs'),b=document.querySelector('.cb-menu-toggle');if(!n||!b)return;b.addEventListener('click',function(){var o=n.classList.toggle('cb-open');b.setAttribute('aria-expanded',o?'true':'false');});})();</script>
 </body>
 </html>
