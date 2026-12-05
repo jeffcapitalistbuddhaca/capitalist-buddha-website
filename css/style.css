@@ -164,6 +164,27 @@ nav.tabs {
     display: block;
 }
 
+/* Reserve the scrollbar space on every page so short and long pages/tabs
+   have the same width (no sideways jump when the scrollbar appears). */
+html {
+    scrollbar-gutter: stable;
+}
+
+/* index.html: the tab named in the address (#free, ?tab=login...) is chosen
+   in <head> before the first paint (html[data-tab]); only that tab shows. */
+html[data-tab] .tab-content { display: none; }
+html[data-tab="home"] #home,
+html[data-tab="courses-all"] #courses-all,
+html[data-tab="free"] #free,
+html[data-tab="courses"] #courses,
+html[data-tab="professor"] #professor,
+html[data-tab="login"] #login,
+html[data-tab="book"] #book,
+html[data-tab="contact"] #contact { display: block; }
+/* A #tab address must not scroll the page down to the tab: the large scroll
+   margin clamps the browser's anchor scroll to the top of the page. */
+.tab-content { scroll-margin-top: 10000px; }
+
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
