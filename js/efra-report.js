@@ -5,7 +5,7 @@ import { REPORT_TITLE, OVERALL_TEXT, NOTICE } from "./efra-text.js";
 import { $, show, message, esc, api, startGate } from "./efra-auth.js?v=20261203e";
 
 // Results debrief booking: the same Calendly booking the CDRA report uses for its included results review.
-const CALENDLY = "https://calendly.com/jeff-capitalistbuddha/30min";
+const CALENDLY = "https://calendly.com/jeff-capitalistbuddha/entrepreneurial-failure-risk-results-review";
 const qs = new URLSearchParams(location.search);
 const id = qs.get("id") || "";
 const here = "/efra-report.html" + (id ? "?id=" + encodeURIComponent(id) : "");

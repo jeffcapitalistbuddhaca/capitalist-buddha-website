@@ -212,5 +212,5 @@ test("6. no EFRA page, script or email links to book.html or a paid booking", ()
     const t = read(f);
     assert.ok(!/book\.html|\/api\/book|one-on-one/i.test(t), f);
   }
-  assert.ok(read("js/efra-report.js").includes("https://calendly.com/jeff-capitalistbuddha/30min"));
+  assert.ok(read("js/efra-report.js").includes("https://calendly.com/jeff-capitalistbuddha/entrepreneurial-failure-risk-results-review"));
 });

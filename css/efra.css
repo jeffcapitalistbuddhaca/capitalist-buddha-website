@@ -9,6 +9,8 @@
 .as-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:4px 0 22px}
 .as-pills span{background:#fff;border-radius:999px;padding:6px 14px;font-size:16px;color:#2f2a2c}
 .efra-scale-line{font-size:15px;opacity:.85}
+/* 1-7 answer scale and its end labels centred under the question (T0063c). EFRA pages only: this file is not loaded by CDRA pages. */
+#q-area .scale,#q-area .ends{margin-left:auto;margin-right:auto}
 .yn{display:flex;gap:10px;flex-wrap:wrap}.yn button{border:2px solid #967ca0;background:#fff;border-radius:999px;padding:8px 26px;font-size:18px;font-weight:600;font-family:inherit;cursor:pointer;color:#2f2a2c}.yn button.on{background:#967ca0;color:#fff}
 .yn.founders button{padding:10px 22px}
 .letter{white-space:pre-wrap}
