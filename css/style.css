@@ -2416,3 +2416,48 @@ body > main.rs, body > main.legal, body > main.rk { padding-top: 12vh !important
 #home h1, #free > h2, #courses > h2, #professor h2, #login-form-container h3,
 #course-overview > h3:first-of-type, #book h3:first-of-type,
 #contact h2, .contact-section h2 { color: #967ca0 !important; }
+
+/* ===== MENU ITEMS IDENTICAL WHETHER <a> OR <button> (T0063a, Dec 2026) ===== */
+nav.tabs a.tab-btn,
+nav.tabs button.tab-btn,
+nav.tabs .tab-btn {
+    display: block;
+    box-sizing: border-box;
+    text-align: center;
+    text-decoration: none;
+    padding: 1rem;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.375;
+    letter-spacing: normal;
+    color: white;
+    border: none;
+    border-bottom: 4px solid transparent;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+}
+nav.tabs .tab-btn:hover,
+nav.tabs .tab-btn:focus,
+nav.tabs .tab-btn:visited,
+nav.tabs .tab-btn.active {
+    color: white;
+    text-decoration: none;
+}
+nav.tabs .tab-btn.active {
+    border-bottom-color: var(--color-accent);
+}
+@media (max-width: 768px) {
+    nav.tabs.cb-open a.tab-btn,
+    nav.tabs.cb-open button.tab-btn,
+    nav.tabs.cb-open .tab-btn {
+        display: block !important;
+        text-align: left !important;
+        line-height: 1.375 !important;
+        padding: 14px 8px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+    }
+}
+/* ===== END MENU ITEMS ===== */
