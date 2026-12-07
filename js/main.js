@@ -48,6 +48,7 @@ function activateTab(tabName) {
     const tabEl = document.getElementById(tabName);
     if (tabEl) {
         tabEl.classList.add('active');
+        document.documentElement.setAttribute('data-tab', tabName);
     }
     const btn = document.querySelector(`[data-tab="${tabName}"]`);
     if (btn) {

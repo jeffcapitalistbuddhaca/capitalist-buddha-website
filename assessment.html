@@ -9,24 +9,23 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=20261117">
+    <link rel="stylesheet" href="css/style.css?v=20261205b">
     <link rel="stylesheet" href="css/assess.css?v=20261118a">
-</head>
+<style>nav.tabs a.tab-btn{text-decoration:none}</style></head>
 <body>
     <div class="cb-bg" aria-hidden="true">
         <img src="images/prayer-flags.png" alt="" class="cb-bg-flags">
         <span class="cb-bg-emblem"></span>
         <img src="images/botanical-left.png" alt="" class="cb-bg-leaf cb-bg-leaf-l">
         <img src="images/botanical-right-2.png" alt="" class="cb-bg-leaf cb-bg-leaf-r">
-    </div>
+    </div><nav class="tabs"><button class="cb-menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><a class="tab-btn" href="/#home">Home</a><a class="tab-btn" href="/#courses-all">Courses</a><a class="tab-btn" href="/#free">Free modules</a><a class="tab-btn active" href="assessments.html">Assessments</a><a class="tab-btn" href="research.html">Research</a><a class="tab-btn" href="/#professor">About</a><a class="tab-btn" href="/#login">Log in</a></nav>
     <main class="fa">
-        <a href="risk-scale.html">&larr; Back to the free assessment</a>
         <h1>The full Consciousness Destabilization Risk Assessment</h1>
         <p>The free assessment gives you a snapshot. The full assessment looks at thirteen areas of your life in depth, using the scale Dr. Overall developed from his research.</p>
         <div class="card"><h2>What you get</h2>
             <ul class="list">
-                <li>Your personal report: your overall likelihood, a profile of all thirteen areas, and practice guidance for your result</li>
-                <li>A results review with Dr. Overall</li>
+                <li>Your personal report included with recommended interventions</li>
+                <li>A results debrief with Dr. Overall</li>
             </ul>
             <p style="text-align:center;margin:18px 0 6px"><a class="go" id="fa-buy" href="https://buy.stripe.com/7sYeVefnw7pD8lFdDt9Zm00">Get the full assessment</a></p>
             <p class="fine" style="text-align:center">$150 USD plus applicable tax, paid securely with Stripe.</p>
@@ -61,5 +60,6 @@
   } catch (_) {}
 })();
 </script>
+<script>(function(){var n=document.querySelector('nav.tabs'),b=document.querySelector('.cb-menu-toggle');if(!n||!b)return;b.addEventListener('click',function(){var o=n.classList.toggle('cb-open');b.setAttribute('aria-expanded',o?'true':'false');});})();</script>
 </body>
 </html>

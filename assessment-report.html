@@ -9,17 +9,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=20261117">
+    <link rel="stylesheet" href="css/style.css?v=20261205b">
     <link rel="stylesheet" href="css/assess.css?v=20261118a">
     <meta name="robots" content="noindex">
-</head>
+<style>nav.tabs a.tab-btn{text-decoration:none}</style></head>
 <body>
     <div class="cb-bg" aria-hidden="true">
         <img src="images/prayer-flags.png" alt="" class="cb-bg-flags">
         <span class="cb-bg-emblem"></span>
         <img src="images/botanical-left.png" alt="" class="cb-bg-leaf cb-bg-leaf-l">
         <img src="images/botanical-right-2.png" alt="" class="cb-bg-leaf cb-bg-leaf-r">
-    </div>
+    </div><nav class="tabs"><button class="cb-menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><a class="tab-btn" href="/#home">Home</a><a class="tab-btn" href="/#courses-all">Courses</a><a class="tab-btn" href="/#free">Free modules</a><a class="tab-btn active" href="assessments.html">Assessments</a><a class="tab-btn" href="research.html">Research</a><a class="tab-btn" href="/#professor">About</a><a class="tab-btn" href="/#login">Log in</a></nav>
     <main class="fa" id="fa">
         <section id="s-signin" hidden>
             <h1>Sign in to see your report</h1>
@@ -61,5 +61,6 @@
         <p>&copy; 2026 The Professor Inc. All rights reserved.</p>
     </footer>
 <script type="module" src="js/assess-report.js?v=20261118a"></script>
+<script>(function(){var n=document.querySelector('nav.tabs'),b=document.querySelector('.cb-menu-toggle');if(!n||!b)return;b.addEventListener('click',function(){var o=n.classList.toggle('cb-open');b.setAttribute('aria-expanded',o?'true':'false');});})();</script>
 </body>
 </html>

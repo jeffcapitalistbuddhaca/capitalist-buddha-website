@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conscious Business: Startup Strategy | Capitalist Buddha</title>
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+    <link rel="apple-touch-icon" href="/images/favicon.png">
+    <meta name="robots" content="noindex">
+    <meta name="description" content="A 15-module, university-level course with Dr. Jeffrey Overall that integrates meditation and self-inquiry with entrepreneurship tools to assess your industry, your venture&rsquo;s risks and your business model.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=20261205b">
+
+<style>nav.tabs a.tab-btn{text-decoration:none}</style><style>
+.cbss-table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:16px}
+.cbss-table td{border:1px solid #e4dbe6;padding:6px 8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+    <div class="cb-bg" aria-hidden="true">
+        <img src="images/prayer-flags.png" alt="" class="cb-bg-flags">
+        <span class="cb-bg-emblem"></span>
+        <img src="images/botanical-left.png" alt="" class="cb-bg-leaf cb-bg-leaf-l">
+        <img src="images/botanical-right-2.png" alt="" class="cb-bg-leaf cb-bg-leaf-r">
+    </div>
+    <nav class="tabs"><button class="cb-menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><a class="tab-btn" href="/#home">Home</a><a class="tab-btn" href="/#courses-all">Courses</a><a class="tab-btn" href="/#free">Free modules</a><a class="tab-btn" href="assessments.html">Assessments</a><a class="tab-btn" href="research.html">Research</a><a class="tab-btn" href="/#professor">About</a><a class="tab-btn" href="/#login">Log in</a></nav>
+    
+    <main class="container">
+        <!-- Signed-in buyer: the course (same layout as the Course 1 "Log in" tab) -->
+        <section id="login" class="tab-content active login-section">
+            <div id="login-form-container" class="login-form-wrapper" hidden>
+                <img src="images/chakras.png" alt="Chakras" class="login-form-chakras">
+                <h3>Access Your Course</h3>
+                <p id="cbss-signin-text">Conscious Business: Startup Strategy</p>
+                <form id="login-form">
+                    <input type="email" id="login-email" name="email" placeholder="Email" autocomplete="username" required>
+                    <input type="password" id="login-password" name="password" placeholder="Password" autocomplete="current-password">
+                    <input type="text" id="login-website" class="cb-free-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <button type="submit">Login</button>
+                </form>
+                <p id="login-message" class="login-message" aria-live="polite"></p>
+                <p><a href="/reset-password.html?course=cbss">Forgot password?</a></p>
+                <p class="cb-free-note">Free module? <a href="#" id="login-link">Email me a sign-in link instead</a></p>
+            </div>
+
+            <div id="cbss-confirm" class="login-form-wrapper" hidden>
+                <h3>Confirm your email</h3>
+                <p>You opened the link on a different device or browser. Please type your email again to finish signing in.</p>
+                <form id="cbss-confirm-form">
+                    <input type="email" required placeholder="Your email" autocomplete="email" aria-label="Email">
+                    <button type="submit">Continue</button>
+                </form>
+                <p class="login-message" id="cbss-confirm-msg" aria-live="polite"></p>
+            </div>
+
+            <div id="cbss-msg" class="login-form-wrapper" hidden></div>
+
+            <div id="course-overview" style="display:none;" class="login-section-content">
+                <button type="button" id="logout-button">Log out</button>
+                <img src="images/chakras.png" alt="Chakras" class="login-chakras">
+                <h3>Course Overview</h3>
+                <p>This course is designed to help conscious entrepreneurs develop their businesses further through the integration of consciousness practices and entrepreneurship tools. You finish with a business model that you have assessed within the context of your industry, the risks of your venture, and your values.</p>
+                <p>In the course modules, we use carefully curated consciousness practices, like meditation and deep breathing, in conjunction with entrepreneurship tools. You will conduct research on your industry and use this information throughout the subsequent modules to develop or refine your business model.</p>
+
+                <h3>Course Structure:</h3>
+                <p>This is a 15-module course you can start any time. The course is comprised of the following:</p>
+                <ul>
+                    <li>Live 90-minute sessions every two weeks, with discussion and Q&amp;A, sometimes a short presentation</li>
+                    <li>15 individual modules
+                        <ul>
+                            <li>Comprising:</li>
+                            <li>videos</li>
+                            <li>activities</li>
+                            <li>guided meditations</li>
+                            <li>graphic novels to cement content</li>
+                        </ul>
+                    </li>
+                    <li>6-month access to all materials from the day you enrol</li>
+                </ul>
+
+                <h3>Your Modules</h3>
+                <div class="modules-list" id="modules-list"></div>
+            </div>
+        </section>
+
+        <!-- Free module (Module 15): same layout as the Course 1 free module -->
+        <section id="free" class="tab-content free-section">
+            <h2>Try a module for free</h2>
+            <div id="cb-free-content"></div>
+            <p class="cb-free-more">Want the full course? <a href="startup-strategy.html">See the course</a></p>
+        </section>
+    </main>
+    <footer>
+        <img src="images/prayer-flags.png" alt="Prayer Flags" class="footer-prayer-flags">
+        <img src="images/botanical-footer-left.png" alt="Botanical" class="footer-botanical-left">
+        <img src="images/botanical-footer-right.png" alt="Botanical" class="footer-botanical-right">
+        <img src="images/emblem.png" alt="Capitalist Buddha" class="footer-emblem">
+        <div class="cb-social">
+                <a href="https://www.tiktok.com/@dr.jeffreyoverall" target="_blank" rel="noopener" aria-label="TikTok"><img src="images/social/tiktok.webp" alt="TikTok" width="32" height="32"></a>
+                <a href="https://drjeffreyoverall.substack.com" target="_blank" rel="noopener" aria-label="Substack"><img src="images/social/substack.webp" alt="Substack" width="32" height="32"></a>
+                <a href="https://www.instagram.com/dr.jeffreyoverall" target="_blank" rel="noopener" aria-label="Instagram"><img src="images/social/instagram.webp" alt="Instagram" width="32" height="32"></a>
+                <a href="https://www.linkedin.com/in/dr-jeffrey-overall-47a99b124/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="images/social/linkedin.webp" alt="LinkedIn" width="32" height="32"></a>
+                <a href="https://scholar.google.com/citations?user=VmGJH40AAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><img src="images/social/scholar.webp" alt="Google Scholar" width="32" height="32"></a>
+                <a href="https://www.youtube.com/@capitalistbuddha" target="_blank" rel="noopener" aria-label="YouTube"><img src="images/social/youtube.webp" alt="YouTube" width="32" height="32"></a>
+                <a href="https://open.spotify.com/show/2vLyAzP0kpVv4VwPnJTHsS" target="_blank" rel="noopener" aria-label="Spotify"><img src="images/social/spotify.webp" alt="Spotify" width="32" height="32"></a>
+                <a href="https://podcasts.apple.com/us/podcast/the-capitalist-buddha-podcast/id6839265073" target="_blank" rel="noopener" aria-label="Apple Podcasts"><img src="images/social/applepodcasts.webp" alt="Apple Podcasts" width="32" height="32"></a>
+        </div>
+        <p class="cb-foot-links"><a href="research.html">Research</a> &middot; <a href="terms.html">Terms &amp; refund policy</a> &middot; <a href="privacy.html">Privacy policy</a> &middot; <a href="/#contact">Contact</a></p>
+        <p>&copy; 2026 The Professor Inc. All rights reserved.</p>
+    </footer>
+<script>(function(){var n=document.querySelector('nav.tabs'),b=document.querySelector('.cb-menu-toggle');if(!n||!b)return;b.addEventListener('click',function(){var o=n.classList.toggle('cb-open');b.setAttribute('aria-expanded',o?'true':'false');});})();</script>
+<script type="module" src="js/cbss-course.js?v=20261204a"></script>
+</body>
+</html>

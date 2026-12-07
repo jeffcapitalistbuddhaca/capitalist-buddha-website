@@ -3,22 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Capitalist Buddha - Conscious Business Course</title>
+    <title>Capitalist Buddha | Dr. Jeffrey Overall: consciousness expansion and entrepreneurship</title>
     <link rel="icon" type="image/png" href="/images/favicon.png">
     <link rel="apple-touch-icon" href="/images/favicon.png">
-    <meta name="description" content="A university-level conscious business course with Dr. Jeffrey Overall. Enrol any time and start today.">
+    <meta name="description" content="Research and content at the intersection of consciousness expansion and entrepreneurship, from Dr. Jeffrey Overall: courses, assessments and one-on-one sessions.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://capitalistbuddha.ca/">
-    <meta property="og:title" content="Capitalist Buddha - Conscious Business Course">
-    <meta property="og:description" content="A university-level conscious business course with Dr. Jeffrey Overall. Enrol any time and start today.">
+    <meta property="og:title" content="Capitalist Buddha | Dr. Jeffrey Overall">
+    <meta property="og:description" content="Research and content at the intersection of consciousness expansion and entrepreneurship, from Dr. Jeffrey Overall: courses, assessments and one-on-one sessions.">
     <meta property="og:image" content="https://capitalistbuddha.ca/images/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=20261117">
+    <link rel="stylesheet" href="css/style.css?v=20261205b">
+    <script>
+    // Choose the tab named in the address before the first paint, so only that tab
+    // ever renders, and stop the browser jumping down to the #tab anchor.
+    (function () {
+        var tabs = { home: 1, 'courses-all': 1, free: 1, courses: 1, professor: 1, login: 1, book: 1, contact: 1 };
+        var h = location.hash.slice(1), q = new URLSearchParams(location.search).get('tab');
+        var t = tabs[h] ? h : (tabs[q] ? q : '');
+        if (!t) return;
+        document.documentElement.setAttribute('data-tab', t);
+        if (tabs[h] && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+    })();
+    </script>
     <link rel="canonical" href="https://capitalistbuddha.ca/">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://capitalistbuddha.ca/#jeffrey-overall", "name": "Dr. Jeffrey Overall", "honorificPrefix": "Dr.", "url": "https://drjeffreyoverall.com", "sameAs": ["https://drjeffreyoverall.substack.com", "https://www.tiktok.com/@dr.jeffreyoverall", "https://www.instagram.com/dr.jeffreyoverall", "https://www.linkedin.com/in/dr-jeffrey-overall-47a99b124/", "https://scholar.google.com/citations?user=VmGJH40AAAAJ&hl=en", "https://www.youtube.com/@capitalistbuddha", "https://open.spotify.com/show/2vLyAzP0kpVv4VwPnJTHsS", "https://podcasts.apple.com/us/podcast/the-capitalist-buddha-podcast/id6839265073"], "description": "Researcher and former tenured professor at Ontario Tech University who studies spiritual awakening, consciousness, entrepreneurship and the global psychedelic industry."}, {"@type": "Organization", "@id": "https://capitalistbuddha.ca/#org", "name": "The Professor Inc.", "url": "https://capitalistbuddha.ca/", "logo": "https://capitalistbuddha.ca/images/favicon.png", "founder": {"@id": "https://capitalistbuddha.ca/#jeffrey-overall"}}, {"@type": "Course", "name": "Conscious Business", "description": "A university-level course with 16 modules and live sessions every two weeks, for people rebuilding their work after an awakening. Three stages: inner work, finding your passion, design thinking. Enrol any time and start today.", "url": "https://capitalistbuddha.ca/#courses", "provider": {"@id": "https://capitalistbuddha.ca/#org"}, "instructor": {"@id": "https://capitalistbuddha.ca/#jeffrey-overall"}, "offers": {"@type": "Offer", "price": "199", "priceCurrency": "USD", "category": "Paid", "url": "https://capitalistbuddha.ca/#courses"}}]}</script>
+<style>
+.v3{max-width:1060px;margin:0 auto;padding:0 20px;text-align:center}
+.v3 h1,.v3 h2,.v3 h3{font-family:'Playfair Display',Georgia,serif}
+.v3-hero{padding:46px 0 10px}
+.v3-hero img{width:190px;height:auto}
+.v3-hero h1{color:#967ca0;font-size:40px;line-height:1.2;max-width:760px;margin:18px auto 26px}
+.v3-hero p{font-size:22px;max-width:640px;margin:0 auto 26px;color:#4a4246}
+.v3-btn{display:inline-block;background:#c9a46a;color:#2f2a2c;font-weight:600;font-size:19px;padding:13px 30px;border-radius:999px;text-decoration:none}
+.v3-btn:focus-visible{outline:3px solid #3d696a;outline-offset:3px}
+.v3-link{color:#3d696a;font-weight:600}
+.v3-stat{background:#ecd4dd;border-radius:18px;max-width:640px;margin:40px auto;padding:30px 34px}
+.v3-stat b{display:block;font-family:Georgia,serif;font-weight:400;font-size:56px;color:#967ca0;line-height:1}
+.v3-stat p{margin:10px 0 6px;font-size:19px}.v3-stat a{font-size:15px;color:#6d5a6a;font-style:italic}
+.v3 h2{color:#967ca0;font-size:34px;margin:56px 0 8px}
+.v3 .lead{font-size:19px;color:#4a4246;max-width:620px;margin:0 auto 26px}
+.v3-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1000px;margin:0 auto;align-items:stretch}
+@media(max-width:860px){.v3-grid{grid-template-columns:1fr;max-width:520px}}
+.v3-grid.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1060px;margin:0 auto}
+@media(max-width:900px){.v3-grid.three{grid-template-columns:1fr;max-width:420px}}
+nav.tabs a.tab-btn{text-decoration:none}
+.as-top{background:#3d696a;padding:22px 24px;display:flex;align-items:center;justify-content:center;min-height:104px;box-sizing:border-box}
+.as-top h2{color:#fff!important;font-size:25px!important;line-height:1.25;margin:0!important;text-align:center}
+.as-card{background:#ecd4dd;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-align:center}
+.cb-free-card{flex:1}
+.cb-free-card .cb-free-box{border-radius:0!important;box-shadow:none!important;background:transparent!important;flex:1}
+.v3-card{background:#ecd4dd;border-radius:18px;overflow:hidden;text-align:center;display:flex;flex-direction:column}
+.v3-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.v3-card .in{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+.v3-card h3{color:#3d696a;font-size:24px;margin:0 0 8px;line-height:1.25}
+.v3-card p{font-size:17px;margin:0 0 12px;color:#4a4246}
+.v3-card .meta{font-size:16px;color:#6d5a6a;margin-bottom:16px}
+.v3-card .v3-btn{margin-top:auto;align-self:center;font-size:17px;padding:11px 24px}
+.v3-card.plain .in{padding-top:26px}
+.v3-free{background:#ecd4dd;border-radius:18px;max-width:760px;margin:0 auto;padding:28px}
+.v3-free ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.v3-free li{background:#fff;border-radius:12px;padding:14px 18px;font-size:18px}
+.v3-prof img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #967ca0}
+.v3-prof p{max-width:640px;margin:14px auto;font-size:18px}
+@media(max-width:640px){.v3-hero h1{font-size:34px}.v3-hero p{font-size:19px}.v3 h2{font-size:28px}.v3-grid{grid-template-columns:1fr}}
+</style><style>
+#home .cb-hero-btn.ghost{background:transparent;border:2px solid #967ca0;color:#967ca0}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+#home .hero-btns .cb-hero-btn{font-size:16px!important;padding:11px 18px!important;margin:0!important}
+.hero-btns a{text-decoration:none}
+.v3-car{position:relative;aspect-ratio:16/9;overflow:hidden}
+.v3-car .track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.v3-car .track::-webkit-scrollbar{display:none}
+.v3-car .track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.v3-car .dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.v3-car .dots button{width:11px;height:11px;border-radius:50%;border:none;padding:0;background:#fff;opacity:.6;cursor:pointer}.v3-car .dots button.active{opacity:1}
+.cb-free-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1000px;margin:10px auto 0;align-items:stretch}
+@media(max-width:860px){.cb-free-grid{grid-template-columns:1fr;max-width:560px}}
+.cb-free-col{display:flex;flex-direction:column}
+.cb-free-col .cb-free-box{flex:1;max-width:none!important;margin:0!important}
+.cb-try-free{text-align:center;font-size:18px;margin:30px 0 -10px}.cb-try-free a{color:#3d696a;font-weight:600}
+.cb-free-more{text-align:center;font-size:16px;color:#6d5a6a;margin:14px 0 0}
+.cb-free-more a{color:#3d696a}
+.cb-free-course{font-family:'Playfair Display',Georgia,serif;color:#3d696a;font-size:24px;text-align:center;margin:20px 0 14px;min-height:2.6em;display:flex;align-items:flex-end;justify-content:center}
+.cbss-free-form input[type=email] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #c9b2bc;
+    border-radius: 10px;
+    background: #ffffff;
+    font: inherit;
+    margin: 8px 0 12px 0;
+}
+.cbss-free-form button[type=submit],
+.cb-free-enrol {
+    background: #c9a46a !important;
+    color: #2f2a2c !important;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 12px 28px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    flex: none !important;
+    max-width: none !important;
+}
+.v3-h1{font-family:'Playfair Display',Georgia,serif;color:#967ca0;font-size:40px;text-align:center;margin:40px 0 26px}
+.v3-sub-msg{text-align:center;margin:-40px 0 50px;min-height:1em}
+.v3-sub{margin:50px auto 60px;display:flex;gap:10px;max-width:560px;justify-content:center;align-items:center;background:none!important;box-shadow:none!important;padding:0!important}.v3-sub input,.v3-sub button{margin:0!important;height:54px;box-sizing:border-box}
+.v3-sub input{flex:1;min-width:0;padding:13px 20px;border:2px solid #967ca0;border-radius:999px;font:inherit;font-size:18px;background:#fff;color:#2f2a2c}
+.v3-sub button{border:0;cursor:pointer;padding:13px 26px;border-radius:999px;font:inherit;font-size:18px;font-weight:600;background:#c9a46a;color:#2f2a2c}
+@media(max-width:640px){.v3-sub{flex-direction:column;padding:0 20px}#home .cb-home-cover{display:none!important}#home .hero-btns{justify-content:center}}
+</style>
 </head>
 <body>
 
@@ -32,81 +131,49 @@
     <nav class="tabs">
         <button class="cb-menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
         <button class="tab-btn active" data-tab="home">Home</button>
-        <button class="tab-btn" data-tab="free">Free module</button>
-        <button class="tab-btn" data-tab="courses">Courses</button>
-        <button class="tab-btn" data-tab="professor">The Professor</button>
+        <button class="tab-btn" data-tab="courses-all">Courses</button>
+        <button class="tab-btn" data-tab="free">Free modules</button>
+        <a class="tab-btn" href="assessments.html">Assessments</a>
         <a class="tab-btn cb-nav-research" href="research.html">Research</a>
-        <button class="tab-btn" data-tab="login">Login to Course</button>
-        <button class="tab-btn" data-tab="book">Course Text</button>
-        <button class="tab-btn" data-tab="contact">Contact Us</button>
+        <button class="tab-btn" data-tab="professor">About</button>
+        <button class="tab-btn" data-tab="login">Log in</button>
     </nav>
 
     <main class="container">
         <!-- HOME TAB (landing page) -->
         <section id="home" class="tab-content active home-section">
-            <div class="cb-home">
-                <div class="cb-home-text">
-                    <h1 class="cb-hero-title">Left your career after an awakening? You&rsquo;re not lost. You&rsquo;re in transition.</h1>
-                    <p class="cb-hero-sub">Conscious Business is a university-level course that helps you move from upheaval to a business built around who you&rsquo;ve become.</p>
-                    <button type="button" class="tab-btn cb-hero-btn" data-tab="courses">See how the course works</button>
-                </div>
-                <img src="images/book-cover.webp" alt="Capitalist Buddha: Waking up to Conscious Economics - book cover" class="cb-home-cover">
-            </div>
-
-            <div class="cb-carousel" aria-roledescription="carousel">
-                <button type="button" class="cb-car-arrow cb-car-prev" aria-label="Previous">&#8249;</button>
-                <div class="cb-car-track">
-                    <div class="cb-car-slide active">
-                        <p class="cb-stat-num">40%</p>
-                        <p>of people who have a peak consciousness-expanding experience go on to encounter destabilizing events in their life.</p>
-                        <p class="cb-stat-src"><a href="research.html#study">From Dr. Overall&rsquo;s 8-year study</a><sup>1</sup></p>
-                    </div>
-                    <div class="cb-car-slide">
-                        <h3>16 modules. Live sessions every two weeks.</h3>
-                        <p>Meditation, journaling and design thinking, about 25 minutes at a time.</p>
-                    </div>
-                    <div class="cb-car-slide">
-                        <img src="images/professor-headshot-new.jpg" alt="Dr. Jeffrey Overall" class="cb-car-photo" loading="lazy">
-                        <h3>Taught by Dr. Jeffrey Overall</h3>
-                        <p>A former tenured professor who has researched spiritual awakening and mental health for over 15 years.</p>
-                    </div>
-                    <div class="cb-car-slide">
-                        <h3>Enrol any time and start today</h3>
-                        <p>$199 USD with 6 months access to all materials.</p>
-                    </div>
-                </div>
-                <button type="button" class="cb-car-arrow cb-car-next" aria-label="Next">&#8250;</button>
-                <div class="cb-car-dots"></div>
-            </div>
-
-            <div class="cb-free-box">
-                <h3>Try a module for free</h3>
-                <p><strong>Module 7: Finding your passion</strong> &middot; 30 days&rsquo; access</p>
-                <p class="cb-free-lead">A 25-minute module with:</p>
-                <ul class="cb-free-list">
-                    <li>a video lesson</li>
-                    <li>a guided meditation</li>
-                    <li>an exercise</li>
-                    <li>a graphic novel</li>
-                </ul>
-                <p class="cb-free-result">You finish with a first written statement of what you want your work to be about.</p>
-                <form class="cb-free-form">
-                    <input type="email" required placeholder="Your email" autocomplete="email" aria-label="Email">
-                    <input type="text" class="cb-free-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-                    <label class="cb-free-consent"><input type="checkbox" required> Yes, send me the free module and emails about the course. I can unsubscribe at any time.</label>
-                    <button type="submit">Send me the free module</button>
-                    <p class="cb-free-msg" aria-live="polite"></p>
-                </form>
-            </div>
-
-            <div class="cb-enrol-cta">
-                <button type="button" class="tab-btn cb-free-enrol cb-enrol-btn" data-tab="courses">Enrol in the full course</button>
-            </div>
-
-            <p class="cb-home-fn"><sup>1</sup> Overall, J. (2026). <em>When inner transformation disrupts the professional self: Understanding destabilization and optimization in spiritual transformative experiences.</em> Spiritual Awakenings International Conference 2026, June 6&ndash;7, 2026.</p>
-        </section>
+ <div class="cb-home">
+  <div class="cb-home-text">
+   <h1 class="cb-hero-title">Research and content at the intersection of consciousness expansion and entrepreneurship</h1>
+   <p class="cb-hero-sub">Dr. Jeffrey Overall is a professor of conscious economics, entrepreneur, and author whose work explores the relationship between consciousness expansion, mental health, spiritual awakening, and human behaviour.</p>
+   <div class="hero-btns"><button class="tab-btn cb-hero-btn" data-tab="courses-all">Explore the courses</button><a class="cb-hero-btn ghost" style="background:transparent!important;border:2px solid #967ca0!important;color:#967ca0!important" href="assessments.html">Assessments</a><button class="tab-btn cb-hero-btn ghost" style="background:transparent!important;border:2px solid #967ca0!important;color:#967ca0!important" data-tab="professor" data-scroll="cb-work">Work with me one-on-one</button></div>
+  </div>
+  <img src="images/start/cb-emblem-pink.png" alt="Capitalist Buddha emblem" class="cb-home-cover" style="box-shadow:none;transform:none;background:none">
+ </div>
+<div class="v3">
+<h2>Courses</h2>
+<div class="v3-grid">
+ <div class="v3-card"><div class="as-top"><h2>Conscious Business</h2></div><div class="v3-car"><div class="track"><img src="images/cb1-still-m1.jpg" alt="Dr. Jeffrey Overall, Conscious Business, Module 1"><img src="images/panels/module1-panel-1.webp" alt="Conscious Business, Module 1"></div><div class="dots"><span></span><span></span></div></div><div class="in"><p>This course is designed to help people extract their passion, cultivate a life around it, and start a business where work, life, and sustainable income intersect into a profound feeling of peace.</p><div class="meta">16 modules. Live sessions every two weeks.</div><a class="v3-btn" href="#courses">See this course</a></div></div>
+ <div class="v3-card"><div class="as-top"><h2>Conscious Business: Startup Strategy</h2></div><div class="v3-car"><div class="track"><img src="images/cbss-still-m1.jpg" alt="Dr. Jeffrey Overall, Conscious Business: Startup Strategy, Module 1"><img src="images/panels-cbss/module1-panel-1.webp" alt="Conscious Business: Startup Strategy, Module 1"></div><div class="dots"><span></span><span></span></div></div><div class="in"><p>This course is designed to help conscious entrepreneurs develop their businesses further through the integration of consciousness practices and entrepreneurship tools.</p><div class="meta">15 modules. Live sessions every two weeks.</div><a class="v3-btn" href="startup-strategy.html">See this course</a></div></div>
+</div>
+<h2>Assessments</h2>
+<div class="v3-grid">
+ <div class="v3-card plain"><div class="as-top"><h2>Consciousness Destabilization Risk Assessment</h2></div><div class="in"><p>The free assessment gives you a snapshot. The full assessment looks at thirteen areas of your life in depth, using the scale Dr. Overall developed from his research.</p><a class="v3-btn" href="assessments.html">See the assessment</a></div></div>
+ <div class="v3-card plain"><div class="as-top"><h2>Entrepreneurial Failure Risk Assessment</h2></div><div class="in"><p>The free assessment gives you a snapshot. The full assessment looks in depth at twelve areas of the psychological, emotional, relational, cognitive, and strategic factors that may influence founders and new ventures. It uses the scale Dr. Overall developed from his research on entrepreneurial failure.</p><a class="v3-btn" href="efra.html">See the assessment</a></div></div>
+</div>
+<form class="v3-sub" id="home-sub" novalidate><input type="email" name="email" placeholder="Your email address" autocomplete="email" required aria-label="Email address"><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button type="submit">Subscribe</button></form><p id="home-sub-msg" class="v3-sub-msg" role="status"></p>
+</div>
+</section>
 
         <!-- FREE MODULE TAB -->
+        <section id="courses-all" class="tab-content"><div class="v3"><h1 class="v3-h1">Courses</h1>
+
+<div class="v3-grid">
+ <div class="v3-card"><div class="as-top"><h2>Conscious Business</h2></div><div class="v3-car"><div class="track"><img src="images/cb1-still-m1.jpg" alt="Dr. Jeffrey Overall, Conscious Business, Module 1"><img src="images/panels/module1-panel-1.webp" alt="Conscious Business, Module 1"></div><div class="dots"><span></span><span></span></div></div><div class="in"><p>This course is designed to help people extract their passion, cultivate a life around it, and start a business where work, life, and sustainable income intersect into a profound feeling of peace.</p><div class="meta">16 modules. Live sessions every two weeks.</div><a class="v3-btn" href="#courses">See this course</a></div></div>
+ <div class="v3-card"><div class="as-top"><h2>Conscious Business: Startup Strategy</h2></div><div class="v3-car"><div class="track"><img src="images/cbss-still-m1.jpg" alt="Dr. Jeffrey Overall, Conscious Business: Startup Strategy, Module 1"><img src="images/panels-cbss/module1-panel-1.webp" alt="Conscious Business: Startup Strategy, Module 1"></div><div class="dots"><span></span><span></span></div></div><div class="in"><p>This course is designed to help conscious entrepreneurs develop their businesses further through the integration of consciousness practices and entrepreneurship tools.</p><div class="meta">15 modules. Live sessions every two weeks.</div><a class="v3-btn" href="startup-strategy.html">See this course</a></div></div>
+</div>
+<div style="height:60px"></div></div></section>
+
         <section id="free" class="tab-content free-section">
             <h2>Try a module for free</h2>
             <div id="cb-free-confirm" class="cb-free-box" style="display:none;">
@@ -117,7 +184,10 @@
                     <p class="cb-free-msg" aria-live="polite"></p>
                 </form>
             </div>
-            <div id="cb-free-signup" class="cb-free-box">
+            <div class="cb-free-grid">
+                <div class="cb-free-col">
+                    <div class="as-card cb-free-card"><div class="as-top"><h2>Conscious Business</h2></div>
+                    <div id="cb-free-signup" class="cb-free-box">
                 <p><strong>Module 7: Finding your passion</strong> &middot; 30 days&rsquo; access</p>
                 <p class="cb-free-lead">A 25-minute module with:</p>
                 <ul class="cb-free-list">
@@ -136,13 +206,35 @@
                     <p class="cb-free-msg" aria-live="polite"></p>
                 </form>
             </div>
-            <div id="cb-free-content"></div>
-            <div class="course-purchase cb-free-price">
-                <h3>$199 USD</h3>
-                <p>Enrol any time and start today</p>
-                <p>Get all 16 modules, live sessions every two weeks and 6 months' access.</p>
-                <button type="button" class="tab-btn cb-free-enrol" data-tab="courses">Enrol in the full course</button>
+                    </div>
+                    <p class="cb-free-more">Want the full course? <a href="#courses">See the course</a></p>
+                </div>
+                <div class="cb-free-col">
+                    <div class="as-card cb-free-card"><div class="as-top"><h2>Conscious Business: Startup Strategy</h2></div>
+                    <div id="cbss-free-signup" class="cb-free-box">
+                <p><strong>Module 15: Business problem</strong> &middot; 30 days&rsquo; access</p>
+                <p class="cb-free-lead">A 25-minute module with:</p>
+                <ul class="cb-free-list">
+                    <li>a video lesson</li>
+                    <li>a guided meditation</li>
+                    <li>an exercise</li>
+                    <li>a graphic novel</li>
+                </ul>
+                <p class="cb-free-result">You finish having explored ways to address various problems.</p>
+                <p class="cb-free-note">Already signed up? Enter the same email to get a link for this device.</p>
+                <form class="cbss-free-form">
+                    <input type="email" required placeholder="Your email" autocomplete="email" aria-label="Email">
+                    <input type="text" class="cb-free-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <label class="cb-free-consent"><input type="checkbox" required> Yes, send me the free module and emails about the course. I can unsubscribe at any time.</label>
+                    <button type="submit">Send me the free module</button>
+                    <p class="cb-free-msg" aria-live="polite"></p>
+                </form>
             </div>
+                    </div>
+                    <p class="cb-free-more">Want the full course? <a href="startup-strategy.html">See the course</a></p>
+                </div>
+            </div>
+            <div id="cb-free-content"></div>
         </section>
 
         <!-- COURSES TAB -->
@@ -248,6 +340,7 @@
                 <span class="cb-eyebrow">The companion book</span>
                 <img src="images/book-cover.webp" alt="Capitalist Buddha: Waking up to Conscious Economics - book cover" class="cb-feature-cover" loading="lazy">
                 <p>Capitalist Buddha is the accompanying text for the Conscious Business course. The philosophies and theories that form the foundation of the course are rooted in this text.</p>
+                <a href="https://www.amazon.ca/Capitalist-Buddha-Waking-Conscious-Economics/dp/1778212107/" target="_blank" rel="noopener" class="book-link">Buy the book on Amazon</a>
             </div>
 
             <div class="cb-section">
@@ -290,6 +383,7 @@
                 </details>
             </div>
 
+            <p class="cb-try-free">Not sure yet? <a href="#free">Try Module 7 for free</a></p>
             <div class="course-purchase">
                 <h3>$199 USD</h3>
                 <p>Enrol any time and start today</p>
@@ -324,7 +418,7 @@
             <p>Dr. Overall has studied spiritual frameworks for over 15 years, beginning with his doctoral studies. His research has resulted in over 60 publications, including approximately 40 peer-reviewed journal articles and five papers examining kensho awakenings. He is also the co-author of <em>Capitalist Buddha: Waking Up to Conscious Economics</em>.</p>
 
             <p>Outside of academia, he has over 25 years of experience working directly with entrepreneurs within start-ups, incubators, and SMEs across various sectors. He has taught, mentored, and advised countless entrepreneurs at different stages of building their businesses. This included time within two of Canada's leading university entrepreneurship ecosystems: Toronto Metropolitan University's DMZ and Ontario Tech University's Brilliant Catalyst. Part of his research has examined why entrepreneurial organizations fail and the strategic and organizational conditions that contribute to their success. He founded The Professor Inc., a research and consulting institute that allows Dr. Overall to teach, conduct research, and provide services to the community.</p>
-            <p class="cb-work-with-me">For one-on-one sessions, <a href="https://buy.stripe.com/dRm28s1wGcJX9pJ8j99Zm01">book a session here</a>. For organizational consulting, write to <a href="mailto:jeff@capitalistbuddha.ca">jeff@capitalistbuddha.ca</a>.<br>
+            <p class="cb-work-with-me" id="cb-work">For one-on-one sessions, <a href="https://buy.stripe.com/dRm28s1wGcJX9pJ8j99Zm01">book a session here</a>. For organizational consulting, write to <a href="mailto:jeff@capitalistbuddha.ca">jeff@capitalistbuddha.ca</a>.<br>
                 <span class="cb-social cb-social-light cb-social-inline">
                 <a href="https://www.tiktok.com/@dr.jeffreyoverall" target="_blank" rel="noopener" aria-label="TikTok"><img src="images/social/tiktok-plum.webp" alt="TikTok" width="36" height="36"></a>
                 <a href="https://drjeffreyoverall.substack.com" target="_blank" rel="noopener" aria-label="Substack"><img src="images/social/substack-plum.webp" alt="Substack" width="36" height="36"></a>
@@ -362,6 +456,8 @@
 
         <!-- LOGIN TAB -->
         <section id="login" class="tab-content login-section">
+            <p id="cbss-owned" hidden style="text-align:center"><a class="v3-btn" href="startup-strategy-course.html">Conscious Business: Startup Strategy &rarr;</a></p>
+            <p id="cbss-only" hidden style="text-align:center">Signed in as <span id="cbss-only-email"></span>. <button type="button" id="cbss-only-logout">Log out</button></p>
             <div id="login-form-container" class="login-form-wrapper">
                 <img src="images/chakras.png" alt="Chakras" class="login-form-chakras">
                 <h3>Access Your Course</h3>
@@ -538,8 +634,8 @@
     </script>
 
     <script src="https://js.stripe.com/v3/"></script>
-    <script src="js/main.js?v=20261108gn"></script>
-    <script type="module" src="js/auth.js"></script>
+    <script src="js/main.js?v=20261205b"></script>
+    <script type="module" src="js/auth.js?v=20261204"></script>
     <script type="module" src="js/free.js?v=20261118a"></script>
     <script>
     (function () {
@@ -600,6 +696,59 @@
         track.addEventListener('touchend', restart, { passive: true });
         restart();
     })();
+    </script>
+    <script>
+    // Course card picture carousels (.v3-car): same pattern as the review carousel above
+    document.querySelectorAll('.v3-car').forEach(function (car) {
+        var track = car.querySelector('.track');
+        var slides = track ? track.querySelectorAll('img') : [];
+        var dotsBox = car.querySelector('.dots');
+        if (!track || slides.length < 2 || !dotsBox) return;
+        var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var i = 0, timer, t, paused = false, dots = [];
+        dotsBox.innerHTML = '';
+        slides.forEach(function (_, n) {
+            var d = document.createElement('button');
+            d.type = 'button';
+            d.className = n === 0 ? 'active' : '';
+            d.setAttribute('aria-label', 'Show picture ' + (n + 1));
+            d.addEventListener('click', function () { show(n); restart(); });
+            dotsBox.appendChild(d);
+            dots.push(d);
+        });
+        function mark(n) {
+            dots[i].classList.remove('active');
+            i = n;
+            dots[i].classList.add('active');
+        }
+        function show(n) {
+            n = (n + slides.length) % slides.length;
+            track.scrollTo({ left: n * track.clientWidth, behavior: still.matches ? 'auto' : 'smooth' });
+            mark(n);
+        }
+        function restart() {
+            clearInterval(timer);
+            if (still.matches || paused) return;
+            timer = setInterval(function () { if (track.clientWidth) show(i + 1); }, 5000); // skip while its tab is hidden
+        }
+        function pause() { paused = true; clearInterval(timer); }
+        function resume() { paused = false; restart(); }
+        car.addEventListener('mouseenter', pause);
+        car.addEventListener('mouseleave', resume);
+        car.addEventListener('focusin', pause);
+        car.addEventListener('focusout', resume);
+        // Phones: native finger swipe (the track scrolls sideways); keep dots in step
+        track.addEventListener('scroll', function () {
+            clearTimeout(t);
+            t = setTimeout(function () {
+                var n = Math.round(track.scrollLeft / track.clientWidth);
+                if (n !== i && n >= 0 && n < slides.length) mark(n);
+            }, 80);
+        }, { passive: true });
+        track.addEventListener('touchstart', pause, { passive: true });
+        track.addEventListener('touchend', resume, { passive: true });
+        restart();
+    });
     </script>
     <script>
     // Back/forward buttons move between tabs instead of leaving the site
@@ -679,5 +828,16 @@
         restart();
     })();
     </script>
+<script>
+(function(){var f=document.getElementById('home-sub');if(!f)return;f.addEventListener('submit',async function(e){e.preventDefault();var m=document.getElementById('home-sub-msg'),b=f.querySelector('button'),email=f.email.value.trim();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.textContent='Please enter a valid email address.';return;}
+b.disabled=true;m.textContent='Subscribing...';
+try{var r=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,consent:true,website:f.website.value,source:'home'})});if(!r.ok)throw 0;f.reset();m.textContent='Thank you. You are subscribed.';}catch(x){m.textContent='Something went wrong. Please try again.';}
+b.disabled=false;});})();
+</script>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('[data-scroll]');if(!b)return;setTimeout(function(){var t=document.getElementById(b.getAttribute('data-scroll'));if(t)t.scrollIntoView({behavior:'smooth',block:'center'});},120);});
+</script>
+<script type="module" src="js/cbss-free.js?v=20261204"></script>
 </body>
 </html>
